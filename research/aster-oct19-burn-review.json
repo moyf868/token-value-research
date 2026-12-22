@@ -1,0 +1,181 @@
+{
+  "reviewed_at_utc": "2026-10-21T15:25:25.827302+00:00",
+  "scope": "single newly attributed reserve burn; other mechanism and supply forecasts retain their existing review dates",
+  "event": {
+    "transaction_hash": "0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104",
+    "from_address": "0x59d851621827dc1dd9e74d13b36d6de1abc03b19",
+    "to_address": "0x000000000000000000000000000000000000dead",
+    "token": "0x000ae314e2a2172a039b26378814c252734f556a",
+    "burn_kind": "matched_reserve_burn",
+    "official_source": "https://x.com/Aster_DEX/status/2112076340463816835",
+    "official_source_verified_by": "parent official-source agent; chain agent independently verifies RPC only",
+    "date": "2026-10-19",
+    "utc_time": "2026-10-19T05:47:23+00:00",
+    "tokens": 2721732.41,
+    "exact_tokens": "2721732.41",
+    "raw_amount": "2721732410000000000000000",
+    "verified": true,
+    "status": "verified",
+    "tx_url": "https://bscscan.com/tx/0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104",
+    "log_index": 359,
+    "block_number": 128500797,
+    "block_hash": "0x67ca4ea6d5e81cc5cd1bd0f5fc302c7e13cd70d3084e19cbba3e0809ee40880c",
+    "usd": null
+  },
+  "official_sources": [
+    {
+      "title": "burn-oct19-original",
+      "url": "https://x.com/Aster_DEX/status/2112076340463816835",
+      "retrieved_at": "2026-10-21T15:17:24.503752+00:00",
+      "http_status": 200,
+      "origin_url": "https://x.com/Aster_DEX/status/2112076340463816835",
+      "published_at": "2026-10-19T07:00:14+00:00",
+      "author": "Aster_DEX",
+      "evidence": "issuer_statement_original_html",
+      "response_path": "../data/responses/cd943a7686fff155f2f1d36af8c677960f8330d4e04b02594e75460f1033e221.txt",
+      "sha256": "cd943a7686fff155f2f1d36af8c677960f8330d4e04b02594e75460f1033e221",
+      "stored_sha256": "cd943a7686fff155f2f1d36af8c677960f8330d4e04b02594e75460f1033e221"
+    },
+    {
+      "title": "burn-oct19-mirror",
+      "url": "https://api.fxtwitter.com/Aster_DEX/status/2112076340463816835",
+      "retrieved_at": "2026-10-21T15:17:22.607468+00:00",
+      "http_status": 200,
+      "origin_url": "https://x.com/Aster_DEX/status/2112076340463816835",
+      "published_at": "2026-10-19T07:00:14+00:00",
+      "author": "Aster_DEX",
+      "evidence": "issuer_statement_via_third_party_mirror",
+      "response_path": "../data/responses/75f32c0613578d1b16224b75f5aeb76f7aaa7f2bf520da9429743c40748ada5b.json",
+      "sha256": "75f32c0613578d1b16224b75f5aeb76f7aaa7f2bf520da9429743c40748ada5b",
+      "stored_sha256": "75f32c0613578d1b16224b75f5aeb76f7aaa7f2bf520da9429743c40748ada5b"
+    }
+  ],
+  "independent_rpc_checks": {
+    "checks": {
+      "chain_id": 56,
+      "receipt_success": true,
+      "registered_token_transfer": true,
+      "transfer_from_team_to_dead": true,
+      "exact_raw_amount_match": true,
+      "not_removed": true,
+      "tx_receipt_block_consistent": true,
+      "block_contains_transaction": true,
+      "timestamp_matches_log_and_block": true,
+      "within_bounded_discovery_interval": true,
+      "second_BNB_Chain_endpoint_identical": true
+    },
+    "sources": [
+      {
+        "url": "https://bsc-dataseed.bnbchain.org",
+        "retrieved_at": "2026-10-21T15:15:36.241261+00:00",
+        "request": [
+          {
+            "jsonrpc": "2.0",
+            "id": "chain-id",
+            "method": "eth_chainId",
+            "params": []
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "tx-0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104",
+            "method": "eth_getTransactionByHash",
+            "params": [
+              "0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104"
+            ]
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "receipt-0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104",
+            "method": "eth_getTransactionReceipt",
+            "params": [
+              "0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104"
+            ]
+          }
+        ],
+        "response_path": "../data/responses/1ce751e3a42f7d212ef71ba89612d958ac9d48b8358fce58ebe10d0ac06321de.json",
+        "sha256": "1ce751e3a42f7d212ef71ba89612d958ac9d48b8358fce58ebe10d0ac06321de",
+        "stored_sha256": "1ce751e3a42f7d212ef71ba89612d958ac9d48b8358fce58ebe10d0ac06321de"
+      },
+      {
+        "url": "https://bsc-dataseed.bnbchain.org",
+        "retrieved_at": "2026-10-21T15:16:06.475225+00:00",
+        "request": [
+          {
+            "jsonrpc": "2.0",
+            "id": "chain-id",
+            "method": "eth_chainId",
+            "params": []
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "block-0x67ca4ea6d5e81cc5cd1bd0f5fc302c7e13cd70d3084e19cbba3e0809ee40880c",
+            "method": "eth_getBlockByHash",
+            "params": [
+              "0x67ca4ea6d5e81cc5cd1bd0f5fc302c7e13cd70d3084e19cbba3e0809ee40880c",
+              false
+            ]
+          }
+        ],
+        "response_path": "../data/responses/c64bfd3f73f20b7b9981a172ceec6aa896fd38bd2de85cc99d122ae0d48e7c3c.json",
+        "sha256": "c64bfd3f73f20b7b9981a172ceec6aa896fd38bd2de85cc99d122ae0d48e7c3c",
+        "stored_sha256": "c64bfd3f73f20b7b9981a172ceec6aa896fd38bd2de85cc99d122ae0d48e7c3c"
+      },
+      {
+        "url": "https://bsc-dataseed1.bnbchain.org",
+        "retrieved_at": "2026-10-21T15:16:07.040350+00:00",
+        "request": [
+          {
+            "jsonrpc": "2.0",
+            "id": "chain-id",
+            "method": "eth_chainId",
+            "params": []
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "tx-0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104",
+            "method": "eth_getTransactionByHash",
+            "params": [
+              "0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104"
+            ]
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "receipt-0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104",
+            "method": "eth_getTransactionReceipt",
+            "params": [
+              "0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104"
+            ]
+          },
+          {
+            "jsonrpc": "2.0",
+            "id": "block-0x67ca4ea6d5e81cc5cd1bd0f5fc302c7e13cd70d3084e19cbba3e0809ee40880c",
+            "method": "eth_getBlockByHash",
+            "params": [
+              "0x67ca4ea6d5e81cc5cd1bd0f5fc302c7e13cd70d3084e19cbba3e0809ee40880c",
+              false
+            ]
+          }
+        ],
+        "response_path": "../data/responses/331e6977e45a915f8893236c4af2ca93d802978ff339e4ca23cd9604b5752ee9.json",
+        "sha256": "331e6977e45a915f8893236c4af2ca93d802978ff339e4ca23cd9604b5752ee9",
+        "stored_sha256": "331e6977e45a915f8893236c4af2ca93d802978ff339e4ca23cd9604b5752ee9"
+      }
+    ],
+    "operator_scope_note": "Two BNB Chain endpoints agree; they are not independent operators."
+  },
+  "reconciliation": {
+    "observed_balance_delta_tokens": "2721732.41",
+    "matched_transfer_tokens": "2721732.41",
+    "registered_transaction_count_before": 4,
+    "registered_transaction_count_after": 5,
+    "registered_token_subtotal_after": "15932411.69",
+    "complete_history": false,
+    "cash_buyback_spending_changed": false,
+    "contract_total_supply_changed": false,
+    "future_team_schedule_changed": false,
+    "issuer_cumulative_all_programs_tokens": "210088876.51",
+    "onchain_dead_observation_tokens": "210089059.417588644136874711",
+    "difference_dead_vs_issuer_report_tokens": "182.907588644136874711"
+  },
+  "classification": "Team reserve matched burn. Market-bought tokens go to staking participants; the reserve transfer is separately recorded and not added to buyback cash."
+}

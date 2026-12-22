@@ -1,0 +1,94 @@
+{
+  "url": "https://bsc-dataseed.bnbchain.org",
+  "retrieved_at": "2026-10-21T15:25:59.039111+00:00",
+  "sha256": "c233bf5e8657b4e2a90ffdb787c02bf1a660e6efae9ad0f142c152519e16d748",
+  "status": "fresh",
+  "request": [
+    {
+      "jsonrpc": "2.0",
+      "id": "chain-id",
+      "method": "eth_chainId",
+      "params": []
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "tx-0x1cd60484bd722f9a68b33e8b058dabcccd937a48a3b0fce4d7669fe475018a56",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x1cd60484bd722f9a68b33e8b058dabcccd937a48a3b0fce4d7669fe475018a56"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "receipt-0x1cd60484bd722f9a68b33e8b058dabcccd937a48a3b0fce4d7669fe475018a56",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x1cd60484bd722f9a68b33e8b058dabcccd937a48a3b0fce4d7669fe475018a56"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "tx-0x38ce07581252f5e8c380229ed1020341b37ffa152182f984549e3dbc184bb31c",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x38ce07581252f5e8c380229ed1020341b37ffa152182f984549e3dbc184bb31c"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "receipt-0x38ce07581252f5e8c380229ed1020341b37ffa152182f984549e3dbc184bb31c",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x38ce07581252f5e8c380229ed1020341b37ffa152182f984549e3dbc184bb31c"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "tx-0x633f1127e9dd9d29ba400e48722631a950f43b84b5f0671ae319bef500e1d34c",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x633f1127e9dd9d29ba400e48722631a950f43b84b5f0671ae319bef500e1d34c"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "receipt-0x633f1127e9dd9d29ba400e48722631a950f43b84b5f0671ae319bef500e1d34c",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x633f1127e9dd9d29ba400e48722631a950f43b84b5f0671ae319bef500e1d34c"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "tx-0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "receipt-0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "tx-0x973c4258d4ad4ed24f1bce6c1485cc69899098012808a65c967356a00d51ede1",
+      "method": "eth_getTransactionByHash",
+      "params": [
+        "0x973c4258d4ad4ed24f1bce6c1485cc69899098012808a65c967356a00d51ede1"
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "receipt-0x973c4258d4ad4ed24f1bce6c1485cc69899098012808a65c967356a00d51ede1",
+      "method": "eth_getTransactionReceipt",
+      "params": [
+        "0x973c4258d4ad4ed24f1bce6c1485cc69899098012808a65c967356a00d51ede1"
+      ]
+    }
+  ]
+}

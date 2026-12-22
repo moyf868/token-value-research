@@ -1,0 +1,23 @@
+{
+  "url": "https://bsc-dataseed.bnbchain.org",
+  "retrieved_at": "2026-12-21T20:06:52.499036+00:00",
+  "sha256": "f5dfa1917f872dbcc68cf10369478b9bbe353cc29b969ad7f6a33a961b74ad63",
+  "status": "fresh",
+  "request": [
+    {
+      "jsonrpc": "2.0",
+      "id": "current-block",
+      "method": "eth_getBlockByNumber",
+      "params": [
+        "latest",
+        false
+      ]
+    },
+    {
+      "jsonrpc": "2.0",
+      "id": "chain-id",
+      "method": "eth_chainId",
+      "params": []
+    }
+  ]
+}

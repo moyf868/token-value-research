@@ -1,0 +1,1257 @@
+[
+  {
+    "ticker": "HYPE",
+    "name": "Hyperliquid",
+    "sector": "永续 / 现货 / L1",
+    "initial_supply": 1000000000,
+    "capture": {
+      "permanent_burn_proxy": true,
+      "label": "收入拨入 AF + 费用销毁",
+      "kind": "burn",
+      "basis": "按产生的费用计算的金额；不是逐笔实际回购支出",
+      "policy": "符合条件的交易费按99%分配给 Assistance Fund；永续费先扣 builder、HIP-3部署者分成和做市返佣，现货费排除 Unit。2025-12-24后 AF 持币被确认为不可取回的经济销毁。",
+      "denominator": "合格交易费；不是全部生态收入或交易量",
+      "annualization_note": "HYPE 当前机制可映射永久价值捕获；历史跨确认事件的窗口不能全按当时已销毁解释。",
+      "permanent_from": "2025-12-24",
+      "pre_burn_kind": "treasury-or-unconfirmed",
+      "stat_label": "分给回购基金的收入 + 销毁估值",
+      "stat_note": "按手续费去向统计分给 Assistance Fund 的收入，并计入 HIP-1 部署竞价销毁的估值；没有逐笔加总基金买入 HYPE 的实际成本。",
+      "eligible_fee_policy": {
+        "rate": 0.99,
+        "effective_from": "2025-08-31",
+        "basis": "永续费先扣 builder、HIP-3 部署者分成和 maker rebates；现货费排除 Unit。HIP-1 竞价销毁另计。",
+        "source_url": "https://github.com/DefiLlama/dimension-adapters/blob/3e56fc842b3d26aac2648a5a506cd282ceb9b6ab/helpers/hyperliquid.ts#L193",
+        "threshold_utc": "2025-08-30 00:00 UTC"
+      },
+      "holder_requires_action": false
+    },
+    "business": "永续和现货撮合手续费、HIP-1 部署拍卖、优先订单等。HyperEVM gas 是独立链口径，当前 parent 数据未合并；HLP 交易盈亏不是代币现金收入。",
+    "sustainability": "交易需求真实，但杠杆交易量、波动率和市场份额决定收入。HIP-3 与非加密资产扩展需求；熊市低波动、手续费竞争、做市深度下降都会压低回购。",
+    "allocations": [
+      {
+        "label": "创世空投",
+        "pct": 31
+      },
+      {
+        "label": "核心贡献者",
+        "pct": 23.8
+      },
+      {
+        "label": "未来排放 / 社区",
+        "pct": 38.888
+      },
+      {
+        "label": "基金会",
+        "pct": 6
+      },
+      {
+        "label": "社区拨款",
+        "pct": 0.3
+      },
+      {
+        "label": "HIP-2",
+        "pct": 0.012
+      }
+    ],
+    "allocation_note": "初始分配，无私募投资人；38.888%原始公告称尚未铸出的预留排放。供应商 total 不等于链上已铸数量。",
+    "supply_note": "核心贡献者首年锁仓，大部分于2027–28归属，部分更晚；官方没有完整未来12月排放表。不能把排期上限当实际出售。",
+    "supply_ledger": {
+      "complete": false,
+      "next365_unlock_tokens": null,
+      "next365_reserve_rewards_tokens": null,
+      "next365_new_mint_tokens": null,
+      "note": "贡献者归属 + 未来排放缺完整台账；总有效供应可减少而流通仍增长。"
+    },
+    "scenario_release_tokens": null,
+    "scenario_note": "输入贡献者分发和储备排放情景；默认未知。",
+    "zero_before": {},
+    "events": [
+      {
+        "date": "2024-11-29",
+        "title": "HYPE 创世分发 / AF 回购阶段",
+        "status": "已启动",
+        "source": "https://hyperfnd.medium.com/hype-genesis-1830a4dc2e3f",
+        "note": "回购启动近创世期；精确首笔成交需 AF fills 校验。"
+      },
+      {
+        "date": "2025-08-31",
+        "title": "合格交易手续费 AF 份额97%→99%",
+        "status": "适配器生效日",
+        "source": "https://github.com/DefiLlama/dimension-adapters/tree/master/dexs/hyperliquid-spot",
+        "note": "适配器对UTC日零点使用 timestamp > 2025-08-30 00:00 UTC，逐日口径从8月31日取99%；这是实现日期，未把它当作官方公告日。"
+      },
+      {
+        "date": "2025-12-24",
+        "title": "AF 存量及后续持币确认为经济销毁",
+        "status": "治理确认",
+        "source": "https://t.me/s/hyperliquid_announcements/497",
+        "note": "不是此日新增现金回购；不能与过去逐日回购再加总。 官方Jan4回顾确认Dec24共识。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "官方手续费规则",
+        "url": "https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees"
+      },
+      {
+        "title": "官方创世分配",
+        "url": "https://hyperfnd.medium.com/hype-genesis-1830a4dc2e3f"
+      },
+      {
+        "title": "研究与证据",
+        "url": "../research/hype-pump.md"
+      },
+      {
+        "title": "99%与总手续费的核对",
+        "url": "../research/hype-fee-audit.md"
+      }
+    ],
+    "fee_normalization": {
+      "id": "exclude-hlp-duplicate-v1",
+      "valid_from": "2024-12-23",
+      "verified_on": "2026-10-03",
+      "chain": "Hyperliquid L1",
+      "child": "Hyperliquid HLP",
+      "required_children": [
+        "Hyperliquid HLP",
+        "Hyperliquid Perps",
+        "Hyperliquid Spot Orderbook"
+      ],
+      "expected_fee_methodologies": {
+        "Hyperliquid HLP": "1% of perp and spot trading revenue (excluding builders and unit revenue) share for HLP.",
+        "Hyperliquid Perps": "Include perps trading fees on crypto and HIP-3 deployed markets + builders fees, excluding all spot fees.",
+        "Hyperliquid Spot Orderbook": "Include spot trading fees, unit protocol fees, and HYPE burned in successful HIP-1 token-deployment auctions, excluding perps fees."
+      },
+      "note": "父级手续费把 Perps、Spot 的用户费用与已包含在其中的 HLP 分成再次相加。仅在每日子项与父级对账、统计方法未变化时剔除重复项；缺子项时保留未知。上游已去重时不再扣一次。",
+      "source_url": "https://github.com/DefiLlama/dimension-adapters/blob/3e56fc842b3d26aac2648a5a506cd282ceb9b6ab/fees/hyperliquid-hlp.ts",
+      "adapter_commit": "3e56fc842b3d26aac2648a5a506cd282ceb9b6ab",
+      "audit_url": "../research/hype-fee-audit.md"
+    },
+    "flow": {
+      "revenue_is_income": true,
+      "mode": "allocation",
+      "other_label": "其他费用去向（统计差额）",
+      "fees_label": "用户费用＋竞价销毁估值",
+      "revenue_label": "分给AF＋直接销毁的统计",
+      "origins": "永续交易、现货交易、HIP-1部署竞价",
+      "parties": "第三方界面、HIP-3市场部署者、做市返佣、Unit、HLP。",
+      "funding_label": "归入HYPE回购／销毁路径",
+      "funding_rule": "先扣第三方界面、HIP-3部署者、返佣、Unit等相关分成，剩余合格交易费的99%分给AF；99%的分母不是左侧总费用。",
+      "funding_note": "与左侧收入是同一份统计，不再加一次；AF逐笔实际买入花费未重建。",
+      "outcome_label": "AF持币不可取回＋HIP-1直接销毁",
+      "outcome_note": "当前AF持币不可取回；HIP-1直接销毁另一路进入统计。",
+      "cautions": [
+        "持有人统计包括直接销毁估值，并非全部是市场买入现金。"
+      ],
+      "composition_axis": "products",
+      "source_note_url": "../research/flow-hype-pump-notes.md",
+      "direct_path_note": "直接销毁支线：HIP-1部署者支付HYPE → 直接销毁，不经过现金回购；本图合计已包含其估值，不能再加一次。"
+    }
+  },
+  {
+    "ticker": "PUMP",
+    "name": "Pump.fun",
+    "sector": "Meme 发行 / 交易",
+    "initial_supply": 1000000000000,
+    "capture": {
+      "permanent_burn_proxy": true,
+      "label": "回购并永久销毁",
+      "kind": "burn",
+      "basis": "链上销毁数量×当天价格；不等同回购花费",
+      "policy": "2025-07启动回购；2026-04-28起50% net revenue 程序化回购并永久销毁，承诺持续一年。历史100%回购宣传不可直接沿用。",
+      "denominator": "净收入 net revenue；不是所有用户手续费",
+      "annualization_note": "DefiLlama holders 值已经代表销毁代币的美元估值，不能再次乘50%。官方累计支出与当日burn估值口径不同。",
+      "permanent_from": "2026-04-28",
+      "pre_burn_kind": "treasury-or-unconfirmed",
+      "stat_label": "已销毁代币的美元估值",
+      "stat_note": "按Solana SPL实际burn指令的数量，用当日代币价格估值；没有逐笔现金回购成本。跨2026-04-28存量销毁事件的窗口，API是否纳入及经常性部分尚未对账，不年化。",
+      "holder_requires_action": false
+    },
+    "business": "Bonding curve发行交易费、毕业费用、PumpSwap及其他产品收入；扣创作者分成、LP、cashback，且全产品销毁在一个子适配器集中记录。",
+    "sustainability": "真实链上收费，但五个项目中最直接依赖Meme发行、短线交易与投机热度。费率竞争、creator分成和cashback会改变净收入；产品扩张不自动降低同一市场周期风险。",
+    "allocations": [
+      {
+        "label": "ICO",
+        "pct": 33
+      },
+      {
+        "label": "团队",
+        "pct": 20
+      },
+      {
+        "label": "既有投资人",
+        "pct": 13
+      },
+      {
+        "label": "社区 / 生态",
+        "pct": 24
+      },
+      {
+        "label": "直播激励",
+        "pct": 3
+      },
+      {
+        "label": "流动性 / 交易所",
+        "pct": 2.6
+      },
+      {
+        "label": "生态基金",
+        "pct": 2.4
+      },
+      {
+        "label": "基金会",
+        "pct": 2
+      }
+    ],
+    "allocation_note": "初始团队+投资人33%。ICO并非团队投资人归属。当前官网旧总量/流通口径与销毁后供应商数值冲突，主表统一用同次市场快照。 ICO含机构私售份额，existing investors13%不是全部机构相关持仓上限。",
+    "supply_note": "2026-07团队/投资人进入cliff。剩余线性归属资料有冲突，未来社区分发未完整披露；不能宣称销毁已抵消全部释放。",
+    "supply_ledger": {
+      "complete": false,
+      "next365_unlock_tokens": null,
+      "next365_reserve_rewards_tokens": null,
+      "next365_new_mint_tokens": null,
+      "note": "余下团队/投资人归属形状及社区释放未知。"
+    },
+    "scenario_release_tokens": 82500000000,
+    "scenario_note": "仅情景：若33%分配先归属25%、余75%按36月摊销，未来一年82.5B；非已核实排期，且不含社区。",
+    "zero_before": {
+      "holders": "2025-07-14"
+    },
+    "events": [
+      {
+        "date": "2025-07-14",
+        "title": "PUMP 回购开始",
+        "status": "适配器起算",
+        "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/pumpdotfun.ts",
+        "note": "早期回购与后来永久销毁承诺分开。"
+      },
+      {
+        "date": "2026-04-28",
+        "title": "50%净收入回购并销毁，承诺一年",
+        "status": "官方已执行政策",
+        "source": "https://pump.fun/pump-token",
+        "note": "期限到2027-04-28；不默认续期。"
+      },
+      {
+        "date": "2026-07-12",
+        "title": "团队 / 投资人一年cliff到期",
+        "status": "二级来源归属排期",
+        "source": "https://tokenomist.ai/research/pump-tokenomics-what-the-july-12-2026-insider-cliff-means-for-a-fixed-1t-supply-2",
+        "note": "归属不等于当天全部到账或出售；线性后续需核合约。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "官方token及回购台账",
+        "url": "https://pump.fun/pump-token"
+      },
+      {
+        "title": "链上burn适配器",
+        "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/pumpdotfun.ts"
+      },
+      {
+        "title": "研究与证据",
+        "url": "../research/hype-pump.md"
+      }
+    ],
+    "holder_oneoff_dates": [
+      "2026-04-28"
+    ],
+    "flow": {
+      "revenue_is_income": true,
+      "mode": "burn_valuation",
+      "other_label": "其他费用去向（统计差额）",
+      "fees_label": "用户交易及发行费用",
+      "revenue_label": "扣分成后的协议收入",
+      "origins": "发行平台、PumpSwap、Terminal；移动端属于交易入口",
+      "parties": "创作者、LP、cashback与推荐等分成。",
+      "funding_label": "50%合格净收入的回购政策",
+      "funding_rule": "2026-04-28起，50%合格net revenue用于程序化回购，承诺一年；Mayhem费用排除。",
+      "funding_note": "合格净收入与左侧协议收入尚未逐项对账，不能直接把左侧乘50%当成实付。实际现金买入成本未取得。",
+      "outcome_label": "销毁PUMP的美元估值",
+      "outcome_note": "销毁代币枚数×当日价格；这是烧币估值，不等于回购花费。",
+      "cautions": [
+        "移动端与发行平台／PumpSwap重复，已按日从费用和收入中去重。",
+        "历史库存销毁单独看；跨事件的窗口是否已纳入API统计仍待对账。"
+      ],
+      "composition_axis": "products",
+      "source_note_url": "../research/flow-hype-pump-notes.md",
+      "funding_effective_from": "2026-04-28"
+    },
+    "flow_normalizations": {
+      "fees": {
+        "id": "exclude-pump-mobile-duplicate-v1",
+        "valid_from": "2026-05-21",
+        "verified_on": "2026-10-03",
+        "chain": "Solana",
+        "child": "pump.fun Mobile App",
+        "required_children": [
+          "pump.fun",
+          "PumpSwap",
+          "pump.fun Mobile App"
+        ],
+        "tolerance_usd": 1,
+        "expected_fee_methodologies": {
+          "pump.fun Mobile App": "Pump.fun bonding-curve and PumpSwap trade fees generated by trades placed through the official pump.fun mobile app (transactions invoking the app program). Already counted in the parent pump.fun and PumpSwap listings."
+        },
+        "note": "移动端仅为发行平台与PumpSwap的交易入口，其费用和协议收入已在两者计入。缺5月21日首日子项时保持未知，不自动补零。",
+        "source_url": "https://github.com/DefiLlama/dimension-adapters/blob/9bd52fb339e32e05fa975ab9b86b73db2fb0b01e/fees/pumpfun-app.ts",
+        "audit_url": "../research/flow-hype-pump-notes.md"
+      },
+      "revenue": {
+        "id": "exclude-pump-mobile-duplicate-v1",
+        "valid_from": "2026-05-21",
+        "verified_on": "2026-10-03",
+        "chain": "Solana",
+        "child": "pump.fun Mobile App",
+        "required_children": [
+          "pump.fun",
+          "PumpSwap",
+          "pump.fun Mobile App"
+        ],
+        "tolerance_usd": 1,
+        "expected_fee_methodologies": {
+          "pump.fun Mobile App": "Pump.fun bonding-curve and PumpSwap trade fees generated by trades placed through the official pump.fun mobile app (transactions invoking the app program). Already counted in the parent pump.fun and PumpSwap listings.",
+          "Terminal": "Trading fees paid by users while using Pump Trading Terminal(previously known as Padre)."
+        },
+        "note": "移动端仅为发行平台与PumpSwap的交易入口，其费用和协议收入已在两者计入。缺5月21日首日子项时保持未知，不自动补零。 Terminal净收入保留费用减返现／推荐支出的负项；不把负项改成零。",
+        "source_url": "https://github.com/DefiLlama/dimension-adapters/blob/9bd52fb339e32e05fa975ab9b86b73db2fb0b01e/fees/pumpfun-app.ts",
+        "audit_url": "../research/flow-hype-pump-notes.md",
+        "allow_signed_components": true
+      }
+    }
+  },
+  {
+    "ticker": "UNI",
+    "name": "Uniswap",
+    "sector": "多链现货 DEX",
+    "initial_supply": 1000000000,
+    "capture": {
+      "permanent_burn_proxy": true,
+      "label": "协议费换取 UNI 送dead地址",
+      "kind": "burn",
+      "basis": "释放记录×UNI阈值×币价的代币估值；非手续费现金收入",
+      "policy": "UNIfication执行后将已启用池的协议费用于UNI经济销毁。v2约1/6 swap fee；v3依池参数；v4首批7链已执行，不能称全池全链。",
+      "denominator": "已启用协议费；绝大多数总交易费仍属于LP",
+      "annualization_note": "估值反映兑换／销毁统计速度，不能代替营业收入或实际买币成本；跨政策窗口仍保留未知。",
+      "stat_label": "用于费用兑换的UNI估值",
+      "stat_note": "按Firepit释放日志及UNI阈值计算提交UNI数量，再用币价估值；API revenue复制同一估值，不是独立手续费收入或市场现金回购。跨链最终销毁和逐事件历史阈值仍需对账。",
+      "holder_requires_action": false
+    },
+    "business": "v2/v3及部分v4协议手续费。用户总swap fees不是UNI收入。Uniswap Labs历史前端收费不能自动归到UNI；Unichain等来源需要单独纳入和去重。",
+    "sustainability": "基础换币需求比单一Meme发行更广，但仍依赖交易量、波动率和LP深度。fee switch提升捕获同时可能促使LP/路由流量转移；应追踪协议费增长与市场份额。",
+    "allocations": [
+      {
+        "label": "社区",
+        "pct": 60
+      },
+      {
+        "label": "团队",
+        "pct": 21.266
+      },
+      {
+        "label": "投资人",
+        "pct": 18.044
+      },
+      {
+        "label": "顾问",
+        "pct": 0.69
+      }
+    ],
+    "allocation_note": "原始team/investor/advisor约40%，截至2026原始归属已结束；2%/年是可治理行使的mint权限，目前无活跃mint，不能机械算作每年20M已增发。",
+    "supply_note": "2026起每年20M UNI treasury growth budget是金库释放，仍可能造成流通稀释。至少Jan5 5M已获官方财报验证；完整滚动12月现金销售/自由流通需台账。",
+    "supply_ledger": {
+      "complete": false,
+      "next365_unlock_tokens": null,
+      "next365_reserve_rewards_tokens": null,
+      "next365_new_mint_tokens": null,
+      "note": "已知20M/年预算可作压力项；不是20M新mint或保证全数卖出。"
+    },
+    "scenario_release_tokens": 20000000,
+    "scenario_note": "预算情景：20M UNI/年金库释放；现时2% mint未行使，可另外测试20M治理增发上限。",
+    "zero_before": {
+      "holders": "2025-12-28",
+      "revenue": "2025-12-28"
+    },
+    "events": [
+      {
+        "date": "2025-11-10",
+        "title": "UNIfication提案公开",
+        "status": "公告事件",
+        "source": "https://blog.uniswap.org/unification",
+        "note": "公告不等于手续费已开启。"
+      },
+      {
+        "date": "2025-12-28",
+        "title": "协议费开启 / 100M库存经济销毁",
+        "status": "Agora #93执行；统计日期另核",
+        "source": "https://vote.uniswapfoundation.org/proposals/93",
+        "note": "治理执行、财报日期与统计起算须区分；适配器方法文字写12月28日，固定源码阈值为12月29日。观察窗口按此治理事件日列示，不称同日adapter起算。排除库存burn年化。"
+      },
+      {
+        "date": "2026-03-08",
+        "title": "扩至多链 / 更多v3池",
+        "status": "Agora #95执行 / adapter起算",
+        "source": "https://vote.uniswapfoundation.org/proposals/95",
+        "note": "#94于Mar7执行；统计生效日按adapter Mar8。"
+      },
+      {
+        "date": "2026-06-02",
+        "title": "Polygon / BNB / Celo收费覆盖扩展",
+        "status": "adapter起算，治理Jun1执行",
+        "source": "https://vote.uniswapfoundation.org/proposals/96",
+        "note": "区分治理执行与次日数据起算。"
+      },
+      {
+        "date": "2026-07-27",
+        "title": "v4首批7链 + Robinhood费用开启",
+        "status": "Agora #99/#100执行",
+        "source": "https://vote.uniswapfoundation.org/proposals/100",
+        "note": "Arc截至Oct2仍Active，不计已生效。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "UNI当前经济机制",
+        "url": "https://developers.uniswap.org/docs/ecosystem/governance/uni"
+      },
+      {
+        "title": "协议费与burn",
+        "url": "https://developers.uniswap.org/docs/protocols/protocol-fee/overview"
+      },
+      {
+        "title": "官方金库财报",
+        "url": "https://vote.uniswapfoundation.org/forums/7/duni-q4-and-year-end-2025-financial-statements-and-tax-update"
+      },
+      {
+        "title": "研究与证据",
+        "url": "../research/uni.md"
+      }
+    ],
+    "flow": {
+      "revenue_is_income": false,
+      "mode": "token_redemption_valuation",
+      "other_label": "LP等所得（金额待核）",
+      "fees_label": "用户swap手续费",
+      "revenue_label": "归集的协议手续费",
+      "origins": "v1／v2／v3／v4换币；协议费覆盖依版本、链和池配置",
+      "parties": "LP获得其份额；协议费的实际窗口总额未独立取得。",
+      "funding_label": "执行者交UNI，领取费用资产",
+      "funding_rule": "协议费进入TokenJar；执行者提供UNI换走费用资产。UNI可能来自其已有库存。",
+      "funding_note": "费用资产出、UNI入；没有逐笔市场现金买入成本。",
+      "outcome_label": "用于费用兑换的UNI估值",
+      "outcome_note": "按Firepit释放记录与UNI阈值估值；主网送dead，跨链最终到账仍需另核。",
+      "cautions": [
+        "API名为revenue，但当前值是UNI兑换估值，不能当作独立手续费收入，也不用于P/S。",
+        "统计集中挂在v3适配器，不代表全部来源都是v3。",
+        "Unichain排序器费用为另一收入来源，扣L1数据成本与Optimism分成后进入销毁路径；同窗金额未单独取得，不加在本图总额。"
+      ],
+      "composition_axis": "chains",
+      "source_note_url": "../research/flow-uni-notes.md"
+    }
+  },
+  {
+    "ticker": "JUP",
+    "name": "Jupiter",
+    "sector": "聚合 / 永续 / 借贷",
+    "initial_supply": 10000000000,
+    "capture": {
+      "permanent_burn_proxy": false,
+      "label": "战略储备 / 长期锁仓回购",
+      "kind": "lock",
+      "basis": "多数适配器为50%收入政策推算；不是买入成交",
+      "policy": "50% Jupiter所得协议收入用于JUP回购，战略储备 / Litterbox长期锁定。官方承诺两年；锁仓不是永久burn。历史库存burn另记。",
+      "denominator": "Jupiter自己的收入；Perps为总费25%，JUP回购份额为总费12.5%",
+      "annualization_note": "年化金额表示按政策计算的回购额度；未来政策执行和到期处置须验证。 曾有Litterbox存量burn，但未核实未来新买入都自动burn，永久列0是本框架保守经常性口径。",
+      "stat_label": "按收入比例计算的回购额度",
+      "stat_note": "多数产品按 Jupiter 自己所得收入的 50% 计算回购额度；不是买入成交记录，代币通常进入战略储备或锁仓。不同产品须按对应规则统计。",
+      "holder_requires_action": false
+    },
+    "business": "Ultra聚合收费、Perps协议分成、DCA/Trigger、jupSOL管理费与借贷reserve收入。聚合交易量不能当收入，也不能把路由下游DEX费用再计一次。",
+    "sustainability": "多产品需求有分散作用，永续和聚合仍随Solana交易周期。借贷和质押收费较稳定但部分由Fluid/LP分走；父级汇总仍须监控Trigger重复覆盖。",
+    "allocations": [
+      {
+        "label": "社区",
+        "pct": 50
+      },
+      {
+        "label": "团队 / 战略储备 / 流动性等",
+        "pct": 50
+      }
+    ],
+    "allocation_note": "初始10B，2025一次性3B库存销毁后历史有效上限约7B；供应商max字段仍10B，不能直接套为当前FDV。团队初始20%；流通分类与ASR可交易供应不同。 销毁后团队1.4B/7B=20%，Mercurial350M/7B=5%；后续ParaFi数量和锁定终期未完整核，当前团队/全部投资人持仓未知。",
+    "supply_note": "2026 Net-Zero已于2月22日表决通过，finalized RPC核得75.26447%总票支持；但该proposal instructionCount=0，暂停分发、off-chain credits与Mercurial对冲执行仍未全核。ASR每季50M来自旧已纳入circulating库存，未新增mint，却可能增加可交易自由流通。",
+    "supply_ledger": {
+      "complete": false,
+      "next365_unlock_tokens": null,
+      "next365_reserve_rewards_tokens": null,
+      "next365_new_mint_tokens": null,
+      "note": "净零政策不等于所有类别释放为0；ASR与金库处置需防重复计算。"
+    },
+    "scenario_release_tokens": 200000000,
+    "scenario_note": "仅自由流通情景：ASR 50M/季×4。它可能已被供应商circulating计入，不可再拿来解释reported circulating新增。",
+    "zero_before": {
+      "holders": "2025-02-17"
+    },
+    "events": [
+      {
+        "date": "2025-01-26",
+        "title": "3B库存销毁 / 50%收入回购政策公布",
+        "status": "政策公布",
+        "source": "https://discuss.jup.ag/t/jup-community-audit-feb-2025/34764",
+        "note": "库存销毁不产生现金，不年化；后续实际生效需单独验证。 burn交易为Jan26 UTC / 北京时间Jan27。"
+      },
+      {
+        "date": "2025-02-17",
+        "title": "50%收入拨入回购账户起算",
+        "status": "adapter应计生效",
+        "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/jupiter.ts",
+        "note": "实际回购启动约Feb25的首笔tx待核；不可把2月17视为已成交。"
+      },
+      {
+        "date": "2025-10-28",
+        "title": "已有Litterbox库存销毁提案",
+        "status": "存量提案",
+        "source": "https://discuss.jup.ag/t/new-dao-vote-proposal-to-burn-the-litterbox/39627",
+        "note": "未来50%收入用途是另一个问题，不能推定后来每次回购均burn。"
+      },
+      {
+        "date": "2025-11-25",
+        "title": "约135M Litterbox库存burn记录",
+        "status": "第三方记录，执行交易待核",
+        "source": "https://blockworks.com/analytics/jupiter/jupiter-jup-token/jupiter-jup-burned",
+        "note": "不将一次性stock burn加入未来经常性burn收益率。"
+      },
+      {
+        "date": "2026-02-13",
+        "title": "Net-Zero Emissions提案",
+        "status": "提案；后于2月22日通过，执行未全核",
+        "source": "https://discuss.jup.ag/t/proposal-net-zero-emissions/39948",
+        "note": "不得由提案直接推算未来流通释放=0。"
+      },
+      {
+        "date": "2026-02-22",
+        "title": "Net-Zero Emissions表决通过",
+        "status": "链上票数已核；政策执行待逐项对账",
+        "source": "https://vote.jup.ag/proposal/C5XRDvjHZXmMs45WhjzEKdg2dcSg2aCSwEvPvivWpBF6",
+        "note": "finalized RPC解码：Net-Zero选项361.296102M votes，占含弃权总票75.26447%；超过quorum266.3M。proposal无可执行instructions，不能由投票通过推定全部未来净释放为0。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "官方战略储备承诺",
+        "url": "https://meow.bio/jup-4.html"
+      },
+      {
+        "title": "JUP研究与证据",
+        "url": "../research/jup-ray.md"
+      }
+    ],
+    "flow": {
+      "revenue_is_income": true,
+      "mode": "allocation",
+      "other_label": "其他费用去向（统计差额）",
+      "fees_label": "纳入统计的用户费用",
+      "revenue_label": "协议收入统计（重叠待核）",
+      "origins": "聚合交易、永续、质押管理、借贷、订单等产品",
+      "parties": "LP、借贷供给方、质押收益参与者、合作方／外部平台等；不同产品分成不同。",
+      "funding_label": "按产品规则计算的JUP回购额度",
+      "funding_rule": "多数产品使用Jupiter自己所得收入的50%；Perps相当于用户费用12.5%；Offerbook和Lend DEX当前不进入回购。",
+      "funding_note": "这是费用分配计算的额度，不是实际买入成交。",
+      "outcome_label": "JUP战略储备／锁仓",
+      "outcome_note": "经常性回购通常保留在储备或锁仓；不能全部当永久销毁。",
+      "cautions": [
+        "DCA中Trigger V2与Aggregator有覆盖重叠，尚未精确去重；构成与合计均为原始API参考。",
+        "分配接口与父级收入未完全对平，不把差额叫已保留现金。"
+      ],
+      "composition_axis": "products",
+      "source_note_url": "../research/flow-jup-ray-notes.md"
+    }
+  },
+  {
+    "ticker": "RAY",
+    "name": "Raydium",
+    "sector": "Solana AMM / 发行",
+    "initial_supply": 555000000,
+    "capture": {
+      "permanent_burn_proxy": null,
+      "label": "AMM保留 / LaunchLab待核",
+      "kind": "mixed-uncertain",
+      "basis": "费用分配 / 应计回购额度；需对实际买入核账",
+      "policy": "AMM/CLMM/CPMM通常12%交易手续费用于RAY回购。AMM另88%给LP；CLMM/CPMM为84%LP、4%treasury。回购币留公开协议地址，未确认永久销毁。 LaunchLab适配器另按25%协议收入标注buyback-and-burn，但仅统计TradeEvent手续费，未检测RAY销毁指令；官方回购文档仍为协议持有。父级永久份额待核。",
+      "denominator": "交易手续费；CLMM/CPMM回购占可留收入12/16=75%",
+      "annualization_note": "AMM回购保留已核，LaunchLab25% burn标签缺实际销毁对账。父级永久销毁列未知，不能记0或全额burn；12%规则只适用于swap产品。",
+      "stat_label": "按费用分配计算的回购额度",
+      "stat_note": "AMM 类按交易费 12%、LaunchLab 按协议收入 25% 计算回购额度；不是逐笔实际买入支出，LaunchLab 实际销毁仍待核对。",
+      "holder_requires_action": false
+    },
+    "business": "AMM/CLMM/CPMM交易费、LaunchLab发行 / 毕业等费用。长尾Meme币手续费按USD标价不一定能全部变现为实际回购资金。",
+    "sustainability": "收入真实但高费率Meme交易贡献集中。项目2025Q4报告称Meme为swap收入87%、volume21%；同季度swap revenue环比-60%。量、费率和变现能力必须同时看。",
+    "allocations": [
+      {
+        "label": "挖矿储备",
+        "pct": 34
+      },
+      {
+        "label": "伙伴生态",
+        "pct": 30
+      },
+      {
+        "label": "团队",
+        "pct": 20
+      },
+      {
+        "label": "流动性",
+        "pct": 8
+      },
+      {
+        "label": "社区 / seed",
+        "pct": 6
+      },
+      {
+        "label": "顾问",
+        "pct": 2
+      }
+    ],
+    "allocation_note": "原始team20%、community & seed合计6%（投资人单独比例未知），原团队/seed归属于2024-02-21结束；mint authority已撤销，但储备奖励释放可增加流通。",
+    "supply_note": "官方现行文档给mining reserve emissions约1.9M RAY/年，属于储备释放。是否回购币已排除于reported circulating未知，不能再次自动扣。",
+    "supply_ledger": {
+      "complete": false,
+      "next365_unlock_tokens": null,
+      "next365_reserve_rewards_tokens": null,
+      "next365_new_mint_tokens": 0,
+      "note": "1.9M/年为当前run-rate，生态 / 金库其他处置未知，完整自由流通台账待核。"
+    },
+    "scenario_release_tokens": 1900000,
+    "scenario_note": "官方挖矿储备当前排放run-rate情景1.9M/年，非完整所有释放。",
+    "zero_before": {},
+    "events": [
+      {
+        "date": "2024-02-21",
+        "title": "原团队 / seed归属结束",
+        "status": "官方排期",
+        "source": "https://github.com/raydium-io/raydium-docs-v1/blob/main/ray/index.mdx",
+        "note": "回购早已有，精确首笔日期本次未核实；不编造启动事件。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "官方费用分配与回购地址",
+        "url": "https://docs.raydium.io/raydium/protocol/protocol-fees"
+      },
+      {
+        "title": "官方回购持币规则",
+        "url": "https://github.com/raydium-io/raydium-docs-v1/blob/main/ray/ray-buybacks.mdx"
+      },
+      {
+        "title": "LaunchLab费用适配器与burn标签",
+        "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/launchlab/index.ts"
+      },
+      {
+        "title": "官方RAY供应",
+        "url": "https://github.com/raydium-io/raydium-docs-v1/blob/main/ray/index.mdx"
+      },
+      {
+        "title": "研究与证据",
+        "url": "../research/jup-ray.md"
+      }
+    ],
+    "flow": {
+      "revenue_is_income": true,
+      "mode": "allocation",
+      "other_label": "分给LP、平台与创作者等",
+      "fees_label": "AMM及LaunchLab用户费用",
+      "revenue_label": "扣供应侧分成后的协议收入",
+      "origins": "AMM／CLMM／CPMM交易、LaunchLab发行与交易",
+      "parties": "LP、LaunchLab平台及创作者等分成。",
+      "funding_label": "按产品规则计算的RAY回购额度",
+      "funding_rule": "AMM类用交易费的12%；LaunchLab用协议收入的25%，分母不同。",
+      "funding_note": "按费用规则统计回购额度；长尾代币估值不保证全部变现为同额现金。",
+      "outcome_label": "AMM保留；LaunchLab销毁待核",
+      "outcome_note": "AMM回购币由协议地址持有；LaunchLab burn标签仍需核对实际销毁。",
+      "cautions": [
+        "额度统计不等于已支付现金或已永久销毁。",
+        "LaunchLab细分标签覆盖不完整，未把部分日期外推为完整窗口。"
+      ],
+      "composition_axis": "products",
+      "source_note_url": "../research/flow-jup-ray-notes.md"
+    }
+  },
+  {
+    "ticker": "CAKE",
+    "name": "PancakeSwap",
+    "sector": "多链 AMM / 发行 / 彩票",
+    "initial_supply": null,
+    "capture": {
+      "income_linked": true,
+      "permanent_burn_proxy": true,
+      "label": "费用回购销毁 / 产品直接销毁",
+      "kind": "burn",
+      "basis": "按产品手续费分配规则计算的额度；不是实际买入现金或最终销毁台账",
+      "policy": "Spot各池按交易费15%–23%等不同规则支持CAKE回购销毁；Infinity按协议收入50%，StableSwap按交易费40%；彩票为投入CAKE的20%直接销毁。官方另列永续与CAKE.PAD，但本次父级API不保证完整覆盖全部产品。",
+      "denominator": "各产品的交易费、协议收入或投入CAKE；不是统一收入回购比例",
+      "annualization_note": "永久销毁是政策去向；年度额度统计不是已核销毁收益，尚缺完整同窗mint、回购成交及burn对账。",
+      "stat_label": "按产品规则计算的回购 / 销毁额度",
+      "stat_note": "AMM、StableSwap、V3、Infinity、Prediction、Lottery子项按不同分配率计算并合并。Lottery包括用户直接支付CAKE的销毁，不能将合计全部称为市场回购现金；不读取完整最终销毁执行。",
+      "holder_requires_action": false,
+      "passive_scope_from": "2025-05-07",
+      "passive_scope_note": "2025-05-07前V3交易费含旧veCAKE收入分享，尚未按当时政策拆分；不将整项统计计入持有原代币的回报。",
+      "passive_scope_source": "https://blog.pancakeswap.finance/articles/implementation-of-cake-tokenomics-3-0-what-you-need-to-know"
+    },
+    "business": "AMM/V3/Infinity与StableSwap换币手续费，Prediction和Lottery等产品费用。父级回购统计包含交易费分配和直接支付CAKE的销毁；官方列出的永续、CAKE.PAD等收入不保证都在本次API覆盖内。",
+    "sustainability": "实际换币与产品付费支持费用收入，但依赖交易量、费率、流动性和市场份额；多链和产品扩展并不使收入脱离牛熊周期。应比较真实收入与CAKE激励成本，不能把铸币后直接销毁包装成经营收益。",
+    "allocations": [],
+    "allocation_note": "未取得可验证的创世发行量及团队/投资人初始分配表，也未核实其当前持仓；不编造为100%社区或0%内部人。400M是2026年现行经济供应上限，不是初始发行量。",
+    "supply_note": "CAKE仍有farm、Lottery与生态奖励排放。Tokenomics 3.0在2025年降低计划日排放并结束veCAKE；旧14,500枚/日为当时计划，未当成当前或未来固定速度。合约累计totalSupply、死地址、永久锁仓与供应商经济供应须分别对账。",
+    "supply_ledger": {
+      "complete": false,
+      "next365_unlock_tokens": null,
+      "next365_reserve_rewards_tokens": null,
+      "next365_new_mint_tokens": null,
+      "note": "同窗实际mint、各产品最终burn及生态储备外流尚未完整取得；收入回购额度不能直接扣出净供应变化。"
+    },
+    "scenario_release_tokens": null,
+    "scenario_note": "未核实当前完整排放及后续调参，未来释放情景保持未知；不把2025历史计划自动外推。",
+    "zero_before": {},
+    "events": [
+      {
+        "date": "2025-03-24",
+        "title": "官方销毁周报改为净通缩展示",
+        "status": "官方报告口径调整",
+        "source": "https://blog.pancakeswap.finance/articles/pancake-swap-cake-burn-mechanics-a-comprehensive-guide",
+        "note": "报告引入产品排放减产品销毁，生态增长基金未入市部分另处理；这不是回购首次启动，不能直接等同合约总量变动。"
+      },
+      {
+        "date": "2025-04-23",
+        "title": "CAKE Tokenomics 3.0实施 / veCAKE退出",
+        "status": "官方实施计划",
+        "source": "https://blog.pancakeswap.finance/articles/implementation-of-cake-tokenomics-3-0-what-you-need-to-know",
+        "note": "4月18日提案通过，4月23日启动；解锁、最后epoch分配及排放削减各有不同日期。未将旧锁仓解锁记为新增mint。"
+      },
+      {
+        "date": "2025-05-07",
+        "title": "最后veCAKE奖励期结束 / V3分成转销毁",
+        "status": "官方计划截止",
+        "source": "https://blog.pancakeswap.finance/articles/implementation-of-cake-tokenomics-3-0-what-you-need-to-know",
+        "note": "原低费率V3池5%收入分享结束并导向burn，销毁份额10%→15%。截至时间按官方UTC计划记录，实际逐池执行仍需链上核验。"
+      },
+      {
+        "date": "2026-01-19",
+        "title": "CAKE供应上限450M→400M",
+        "status": "官方月报披露已实施",
+        "source": "https://blog.pancakeswap.finance/articles/kitchen-report-january-2026",
+        "note": "降低未来上限不是当日销毁50M既有代币；不记为收入回购或一次性已burn金额。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "官方CAKE现行供应与费用销毁规则",
+        "url": "https://docs.pancakeswap.finance/protocol/cake-tokenomics"
+      },
+      {
+        "title": "Tokenomics 3.0实施与旧锁仓退出",
+        "url": "https://blog.pancakeswap.finance/articles/implementation-of-cake-tokenomics-3-0-what-you-need-to-know"
+      },
+      {
+        "title": "官方mint与burn报告口径",
+        "url": "https://blog.pancakeswap.finance/articles/pancake-swap-cake-burn-mechanics-a-comprehensive-guide"
+      },
+      {
+        "title": "官方400M上限实施报告",
+        "url": "https://blog.pancakeswap.finance/articles/kitchen-report-january-2026"
+      },
+      {
+        "title": "AMM回购分配适配器",
+        "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/pancakeswap-v2.ts"
+      },
+      {
+        "title": "V3回购分配适配器",
+        "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/pancakeswap-v3.ts"
+      },
+      {
+        "title": "Infinity回购分配适配器",
+        "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/dexs/pancakeswap-infinity.ts"
+      },
+      {
+        "title": "研究与供应证据",
+        "url": "../research/cake-aave.md"
+      }
+    ],
+    "flow": {
+      "revenue_is_income": true,
+      "mode": "allocation",
+      "other_label": "LP及其他产品参与者分配",
+      "fees_label": "交易与产品费用统计",
+      "revenue_label": "协议收入（含代币销毁分配）",
+      "origins": "AMM/V3/Infinity/StableSwap交易，Prediction与Lottery等",
+      "parties": "各交易池LP、预测及彩票参与者等；细分按不同产品规则统计。",
+      "funding_label": "按规则计算的CAKE回购 / 销毁额度",
+      "funding_rule": "V3低费档交易费15%、高费档23%；V2按成交额0.0575%（交易费的23%）；Infinity按协议收入50%；StableSwap按交易费40%；Lottery直接销毁投入CAKE的20%。",
+      "funding_note": "这是各产品分配规则的合计，既含回购资金份额，也含直接销毁CAKE估值；实际成交现金和最终到账待核。",
+      "outcome_label": "政策为永久移除 / 执行待核",
+      "outcome_note": "官方按买回销毁和产品直接销毁减少经济供应；须排除mint后直接burn及跨链重复，当前未建立完整同窗执行台账。",
+      "cautions": [
+        "现行政策去向为销毁，金额仅为额度统计，不能当实际烧毁或现金支出。",
+        "400M上限不是初始量，也不是降低上限当日实际销毁50M。",
+        "旧veCAKE释放、farm排放、生态库存与收入支持销毁分别记账。"
+      ],
+      "composition_axis": "products",
+      "source_note_url": "../research/cake-aave.md",
+      "funding_effective_from": "2025-05-07"
+    },
+    "analysis": {
+      "headline": "CAKE有真实费用支持销毁，但净通缩必须把排放和实际销毁同时核清。",
+      "business": "收入来自多链换币与彩票等产品付费，较单一Meme发行更分散，但仍受交易量、费率、流动性与市场份额影响；铸币后销毁不能当经营利润。",
+      "allocation": "创世发行量、团队与投资人分配及当前持仓未完整取得；400M是现行经济供应上限，非初始量",
+      "future": "按官方2026-01-30披露的净有效排放约22,250枚/日，政策延续时未来365天约8.12M枚；这是扣原始铸币回烧的排放情景，非gross mint或完整市场释放。旧生态库存外流、当前逐产品执行及调参仍待核",
+      "supplyEffect": "回购与直接销毁有永久移除政策，但同窗实际mint、burn及储备外流缺完整台账，目前不能确认所选窗口或未来一年净通缩",
+      "event_date": "2025-04-23"
+    },
+    "research_reviewed_on": "2026-10-03"
+  },
+  {
+    "ticker": "BNB",
+    "name": "BNB",
+    "sector": "原生Gas / 季度储备销毁",
+    "initial_supply": 200000000,
+    "income_linked": false,
+    "data_adapter": "bnb_burn",
+    "capture": {
+      "permanent_burn_proxy": true,
+      "label": "季度自动销毁 + Gas销毁",
+      "kind": "burn",
+      "basis": "主表采用所选结束日回看365日的已核实际季度销毁枚数×当前价格，除以当前流通市值或CoinGecko FDV；详情逐笔金额保留执行日价格估值。均不是现金回购支出、利润或派息。",
+      "policy": "2021-12季度机制改为价格、区块数和参数驱动的Auto-Burn，独立于Binance CEX收入；另有BEP-95按验证者Gas费的一部分实时销毁。当前区块RPC读到比例10%，可治理修改；当前参数与历史供应商10%模型分开，不能证明每个历史区块比例相同。",
+      "denominator": "季度销毁无可比营业收入分母；Gas路径只对应链上验证者收费，不能替代币安交易所收入",
+      "annualization_note": "BNB主表随所选结束日回看365日，以已核实际季度销毁枚数×当前价格计算价值比例及其倒数，标明365日区间；不将短窗季度执行放大为未来全年预测。历史季度覆盖不足或有未核执行时留空。所选期间交易、BSC手续费、10% Gas销毁模型及Gas滚动摘要分别展示，完整实际总销毁仍未核。",
+      "stat_label": "过去365日已核实际季度销毁的当前价估值（不含Gas）",
+      "stat_note": "季度数量及UTC执行日采用独立链核交易，按哈希去重，并与官方公告对照；预测行、追踪器错误日期与Pioneer重复统计不计入。主表以当前价格、当前流通市值及CoinGecko FDV计算，回报倍数不是经营P/E；详情仍用执行日采样价估值，金额均不是实际购买成本。",
+      "passive_scope_note": "仅计原BNB季度销毁的间接价值统计；asBNB、质押、锁仓或其他额外参与奖励不计入，Gas销毁10%模型也不混入365日季度指标。",
+      "holder_requires_action": false
+    },
+    "business": "BNB是BSC、opBNB及Greenfield等生态的原生使用资产，并在交易平台提供功能。BSC用户Gas收费是验证者费用路径；季度Auto-Burn是独立于Binance CEX收入的供应机制，不能把销毁价值当作交易所收入或利润。",
+    "sustainability": "Gas销毁依赖真实链上使用、收费水平与验证者治理比例；季度Auto-Burn取决于价格、区块数及可调整参数，并非营业收入回购。交易所功能、链上交易周期、竞争和治理会影响需求，供应变少本身不证明价格或收入改善。",
+    "allocations": [
+      {
+        "label": "ICO历史初始分配",
+        "pct": 50
+      },
+      {
+        "label": "团队历史初始分配",
+        "pct": 40
+      },
+      {
+        "label": "天使投资人历史初始分配",
+        "pct": 10
+      }
+    ],
+    "allocation_note": "仅描述2017年初始2亿枚分配，不是当前持仓。2019-07-12官方宣布团队放弃原80M份额并用于后续销毁承诺；不能继续把初始40%当当前待解锁团队持仓，亦不能推定全部份额已销毁。当前团队、投资人和储备钱包余额未完整核实。",
+    "supply_note": "季度Auto-Burn目标约100M；BEP-95的Gas销毁在达到该目标后仍可继续。没有固定挖矿增发奖励，验证者报酬主要来自费用；完整经济供应与自由流通历史仍需处理跨链迁移及储备去向，不拿单次供应快照反推全部历史。",
+    "supply_ledger": {
+      "complete": false,
+      "next365_unlock_tokens": null,
+      "next365_reserve_rewards_tokens": null,
+      "next365_new_mint_tokens": 0,
+      "note": "现行协议没有常规新增BNB发行，验证者和质押奖励来自既有手续费；原2017团队归属排期已过，但当前储备外流与完整自由流通台账仍未知。新发行的已知0不代表全部释放或净流通变化为0。"
+    },
+    "scenario_release_tokens": null,
+    "scenario_note": "不以旧团队40%分配构造当前解锁，不以季度预测行假装已执行销毁；完整未来供应未知。",
+    "zero_before": {},
+    "events": [
+      {
+        "date": "2019-07-12",
+        "title": "团队宣布放弃初始80M份额，纳入销毁承诺",
+        "status": "官方公告",
+        "source": "https://www.binance.com/en/blog/all/356254016530468864",
+        "note": "这是后续销毁用途承诺，不是当日一次性销毁80M或当前持仓快照。"
+      },
+      {
+        "date": "2021-11-30",
+        "title": "Bruno升级启用BEP-95 Gas实时销毁",
+        "status": "官方回顾确认",
+        "source": "https://www.binance.com/en/blog/ecosystem/421499824684903205",
+        "note": "初始烧毁比例10%，允许治理修改；不能把历史示例日枚数作为当前速度。"
+      },
+      {
+        "date": "2021-12-22",
+        "title": "季度销毁改为独立CEX收入的Auto-Burn",
+        "status": "官方公告日期",
+        "source": "https://www.binance.com/en/support/announcement/detail/611c8f41f49e4cd2a02a7c7d66fdf3c0",
+        "note": "博文为12-21，公告为12-22；不是收入固定比例回购，区块提速后参数还会调整。"
+      },
+      {
+        "date": "2026-07-15",
+        "title": "第36次季度销毁已执行",
+        "status": "官方公告及BSC交易核验",
+        "source": "https://www.bnbchain.org/en/blog/36th-bnb-burn",
+        "note": "1,615,827.795 BNB native转账至dead地址，UTC08:06:26；跟踪器日期写7-16，应以链上时间为准。非收入改善证据。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "官方季度Auto-Burn公告",
+        "url": "https://www.binance.com/en/support/announcement/detail/611c8f41f49e4cd2a02a7c7d66fdf3c0"
+      },
+      {
+        "title": "官方第36次销毁及目标供应",
+        "url": "https://www.bnbchain.org/en/blog/36th-bnb-burn"
+      },
+      {
+        "title": "官方BEP-95规范",
+        "url": "https://github.com/bnb-chain/BEPs/blob/master/BEPs/BEP95.md"
+      },
+      {
+        "title": "官方团队初始分配用途调整",
+        "url": "https://www.binance.com/en/blog/all/356254016530468864"
+      },
+      {
+        "title": "初始分配的SEC披露引用",
+        "url": "https://www.sec.gov/Archives/edgar/data/2066824/000162828025053634/vaneckbnbs-1a2.htm"
+      },
+      {
+        "title": "官方链接的季度销毁JSON",
+        "url": "https://www.bnbburn.info/api/getQuarterBurns"
+      },
+      {
+        "title": "BSC链手续费与Gas模型计算方法",
+        "url": "https://raw.githubusercontent.com/DefiLlama/dimension-adapters/master/fees/bsc.ts"
+      }
+    ],
+    "flow": {
+      "revenue_is_income": false,
+      "mode": "reserve_and_gas_burn",
+      "income_linked": false,
+      "fees_label": "BSC链上Gas手续费",
+      "revenue_label": "统一营业收入未取得",
+      "origins": "链上Gas路径与季度储备销毁是两个机制，不能混成一个收入分配漏斗",
+      "parties": "Gas去向包括验证者、委托人、系统奖励及BEP-95销毁；季度Auto-Burn独立于交易所收入",
+      "funding_label": "季度Auto-Burn及Gas销毁",
+      "funding_rule": "季度按价格、区块数和参数确定烧币量；Gas按治理参数烧毁一部分验证者费用",
+      "funding_note": "未取得季度烧币对应的实际市场购买成本；不能用金额除旧20%比例反推币安利润",
+      "outcome_label": "已核native代币销毁",
+      "outcome_note": "已执行季度交易用实际数量和UTC日期；当前Gas滚动摘要不填充历史日序列",
+      "cautions": [
+        "没有可比的统一营业收入及净利润，不计算收入P/S或项目净利润P/E。",
+        "季度burn估值不是实际现金回购，也不是股息。",
+        "Gas日销毁为供应商10%模型；缺逐日实际销毁核验，旧链记录与完整流通变化未对账。"
+      ],
+      "composition_axis": "mechanisms"
+    },
+    "analysis": {
+      "headline": "BNB的供应销毁路径明确，但季度烧币独立于营业收入，必须把真实Gas销毁与储备减少分开评价。",
+      "verified_on": "2026-10-03",
+      "basis": "官方机制、独立链核季度实际交易证明、Gas交易费用索引和固定区块参数；365日季度销毁按当前价及当前估值对照，历史覆盖不足留空。Gas历史销毁金额仍是模型，交易所利润未取得。",
+      "business": "需求来自链上Gas、质押与交易平台功能；Gas销毁随真实使用变化，季度Auto-Burn由价格、区块数和参数决定，不能视为交易所利润回购。",
+      "allocation": "历史初始团队40%、天使投资人10%；团队2019年宣布放弃原80M份额用于后续销毁，历史分配不是当前持仓或待解锁比例",
+      "future": "现行常规新发行为0、原2017团队归属排期已过；此0不覆盖储备外流、费用奖励分发、解除质押和其他自由流通变化。季度预测不是已执行，完整未来释放日历仍未取得",
+      "supplyEffect": "已核季度销毁减少原生代币存量，但逐日实际Gas销毁、旧链销毁与完整流通台账未齐，不能仅凭烧币确认自由流通净通缩",
+      "event_date": "2021-12-22"
+    },
+    "quarterly_burn_plan": {
+      "verified_on": "2026-10-03",
+      "target_supply_tokens": 100000000,
+      "description": "季度销毁最早由Binance发起，目前由BNB基金会公告执行。2021年12月起改用Auto-Burn，根据BNB价格、季度区块数和可调整参数确定销毁数量，目标将总供应逐步降至1亿枚。",
+      "cash_note": "现行季度计划独立于Binance交易所收入。实际销毁枚数可以核验；代币的美元估值不代表市场回购花费，也不能倒推币安利润。",
+      "sources": [
+        {
+          "title": "现行机制与供应目标 ↗",
+          "url": "https://www.bnbchain.org/en/blog/36th-bnb-burn"
+        },
+        {
+          "title": "2021年Auto-Burn变更公告 ↗",
+          "url": "https://www.binance.com/en/support/announcement/detail/611c8f41f49e4cd2a02a7c7d66fdf3c0"
+        }
+      ],
+      "history_note": "早期官方曾描述每季度用利润的20%回购销毁；2019年官方明确说明当时不做市场回购，而是烧毁收入中已持有的BNB和团队库存。2021年12月改用Auto-Burn，旧利润比例不能沿用到当前，也不能据此推定最新每一笔销毁的库存来源。",
+      "history_sources": [
+        {
+          "title": "2018年官方早期计划说明 ↗",
+          "url": "https://medium.com/binanceexchange/binances-first-year-in-review-b0708c4c485c"
+        },
+        {
+          "title": "2019年第9次销毁与库存来源 ↗",
+          "url": "https://www.binance.com/en/blog/all/391462665575727104"
+        }
+      ]
+    }
+  },
+  {
+    "ticker": "AAVE",
+    "name": "Aave",
+    "sector": "借贷 / GHO稳定币",
+    "initial_supply": 16000000,
+    "capture": {
+      "income_linked": true,
+      "permanent_burn_proxy": false,
+      "label": "回购进储备 / 已披露暂停",
+      "kind": "treasury",
+      "basis": "回购金库收到AAVE代币的美元估值；并非支付现金成本",
+      "policy": "AFC用DAO收入/储备资金买入AAVE并送入Ecosystem Reserve，用于治理批准的质押奖励、拨款与服务支出，不烧毁。TokenLogic于2026-04-22披露自4月19日暂停，未查得已核恢复执行；预算由治理调整，不能当固定收入比例。",
+      "denominator": "治理拨款与实际买入节奏；不等于全部借款人利息",
+      "annualization_note": "按窗口金库收到代币的估值统计速度年化，不能把旧年度预算当持续回购，也不能算永久销毁收益。",
+      "stat_label": "回购金库收到AAVE的估值",
+      "stat_note": "V3适配器读取Ethereum指定回购金库收到AAVE的Transfer并排除一组地址，按代币价格估值；未逐笔核对每次资金来源、交易现金成本及未来重新释放。",
+      "pause_from": "2026-04-19",
+      "pause_source": "https://governance.aave.com/t/arfc-pause-aave-buybacks/24686",
+      "holder_requires_action": false
+    },
+    "business": "借款人利息、flashloan与清算费用，GHO借款收益，以及V3的前端合作分成和Chainlink SVR。先区分出贷人所得与DAO所得；协议收入还未扣全部服务、激励、坏账与运营成本。",
+    "sustainability": "借贷与稳定币需求比Meme发行更广，但资产规模、利用率、利率、竞争与信用/智能合约风险会改变收入。2026年桥接资产事故与回购暂停说明，收入增长并不保证持续向代币回流。",
+    "allocations": [
+      {
+        "label": "LEND持有人迁移",
+        "pct": 81.25
+      },
+      {
+        "label": "生态储备",
+        "pct": 18.75
+      }
+    ],
+    "allocation_note": "2020迁移方案为总量16M：13M对应LEND持有人（100 LEND换1 AAVE），3M生态储备，比例81.25%/18.75%。这是迁移时分配，不是团队/投资人持仓分类；未核实当前内部人余额或完整未来归属。",
+    "supply_note": "买回的AAVE进生态储备可再次用于奖励、拨款与服务支付，不能因回购自动扣总供应。储备释放、旧Safety Module奖励与治理新增支出应分别追踪，当前完整未来外流和实际新mint台账未齐。",
+    "supply_ledger": {
+      "complete": false,
+      "next365_unlock_tokens": null,
+      "next365_reserve_rewards_tokens": null,
+      "next365_new_mint_tokens": null,
+      "note": "回购转储备不烧毁；完整奖励、拨款和储备外流尚未取得。未来团队解锁/实际mint无完整独立核验，保持未知。"
+    },
+    "scenario_release_tokens": null,
+    "scenario_note": "未来支出由治理及奖励计划调整，未把2020初始年率或旧回购预算自动外推。",
+    "zero_before": {},
+    "events": [
+      {
+        "date": "2025-04-09",
+        "title": "AAVE回购统计起算",
+        "status": "适配器记录；官方确认2025年4月启动",
+        "source": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/aave-v3.ts",
+        "note": "官方概述仅确认4月执行启动，具体4月9日来自适配器方法说明，不冒充已独立核验首笔成交日期。买回送储备而非burn。"
+      },
+      {
+        "date": "2026-04-19",
+        "title": "AAVE回购暂停",
+        "status": "执行方回溯披露已暂停",
+        "source": "https://governance.aave.com/t/arfc-pause-aave-buybacks/24686",
+        "note": "TokenLogic 4月22日说明rsETH事故后自4月19日暂停，本文区分执行方披露和正式治理投票；未取得恢复执行依据。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "官方AAVE回购和储备去向",
+        "url": "https://www.aave.com/docs/ecosystem/aave"
+      },
+      {
+        "title": "2020迁移分配与储备",
+        "url": "https://governance.aave.com/t/welcome-to-aaves-governance-discussion/7"
+      },
+      {
+        "title": "执行方回购暂停披露",
+        "url": "https://governance.aave.com/t/arfc-pause-aave-buybacks/24686"
+      },
+      {
+        "title": "V3费用与回购代币流入适配器",
+        "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/aave-v3.ts"
+      },
+      {
+        "title": "V4费用分配适配器",
+        "url": "https://github.com/DefiLlama/dimension-adapters/blob/master/fees/aave-v4.ts"
+      },
+      {
+        "title": "官方初始储备奖励讨论（历史）",
+        "url": "https://governance.aave.com/t/initial-discussion-aave-reserve-emission-for-safety-and-ecosystem-incentives/85"
+      },
+      {
+        "title": "研究与供应证据",
+        "url": "../research/cake-aave.md"
+      }
+    ],
+    "flow": {
+      "revenue_is_income": true,
+      "mode": "allocation",
+      "other_label": "出贷人等所得（统计差额）",
+      "fees_label": "利息与借贷相关费用",
+      "revenue_label": "DAO所得收入（未扣完整成本）",
+      "origins": "借款利息、GHO、flashloan、清算及其他已覆盖分成",
+      "parties": "存款出贷人、清算参与者及其他相关方；不同版本与费用项的分配不同。",
+      "funding_label": "回购金库收到AAVE的估值",
+      "funding_rule": "由治理拨款和AFC执行，并非固定收入百分比；2026-04-19起执行方披露暂停，后续恢复需核实。",
+      "funding_note": "数值来自指定回购金库AAVE流入的估值，不是固定收入比例或实际现金花费；质押奖励不在持有原代币的收益范围内。",
+      "outcome_label": "Ecosystem Reserve可再支出",
+      "outcome_note": "官方明确买回币用于治理批准的质押奖励、拨款和服务支付，未永久销毁。",
+      "cautions": [
+        "收入仍在产生不代表回购同步进行；暂停状态与完整窗口API零值分别核实。",
+        "金库代币流入估值不是现金回购成本，内部转入及最终来源仍需逐笔确认。",
+        "回购储备再释放与原储备奖励分开记账，不能仅凭回购宣称净通缩。"
+      ],
+      "composition_axis": "products",
+      "source_note_url": "../research/cake-aave.md"
+    },
+    "analysis": {
+      "headline": "Aave有真实借贷收入，但回购已披露暂停且买回币仍可从储备重新释放。",
+      "business": "收入来自借款利息、GHO及借贷相关费用，需求较Meme发行更广，但仍受资产规模、利用率、利率与坏账风险影响；DAO所得不是完整净利润。",
+      "allocation": "2020迁移分配为LEND持有人81.25%、生态储备18.75%，不代表团队或投资人当前持仓",
+      "future": "链上stkAAVE当前约150枚/日，维持速度并持续补资时未来365天约54,750枚，来自旧储备而非新mint；三个退出旧模块新增奖励为0，旧待领、拨款与服务支出仍可能释放，全年完整日历未齐",
+      "supplyEffect": "买回转入Ecosystem Reserve不减少总量，并可再次流出；未建立完整同窗回购、奖励与储备释放台账，无法确认净流通通缩或通胀",
+      "event_date": "2026-04-19"
+    },
+    "research_reviewed_on": "2026-10-03"
+  },
+  {
+    "ticker": "ASTER",
+    "name": "Aster",
+    "sector": "永续 / 现货",
+    "initial_supply": 8000000000,
+    "capture": {
+      "income_linked": true,
+      "permanent_burn_proxy": false,
+      "holder_requires_action": false,
+      "label": "市场回购 + 储备销毁",
+      "label_short": "回购 + 储备销毁",
+      "kind": "treasury",
+      "stat_label": "市场回购成交额（USDT）",
+      "basis": "买回钱包BUY ASTERUSDT的数量×成交价，USDT名义本金，不含未披露佣金",
+      "policy": "2026-06-17起99%日平台费自动TWAP买回ASTER，买回币发给veASTER；另优先从团队储备等量销毁，双周执行，经济供应目标3B。",
+      "denominator": "平台手续费政策范围；当前费用API仅覆盖永续统计，独立返佣后协议收入未知",
+      "stat_note": "2026-06-18起API实际观察为Aster链买回钱包成交索引的BUY本金；并非99%预算或质押奖励估值。USDT名义金额按上游美元口径记账，佣金和成交对应链上哈希未披露。",
+      "passive_scope_from": "2026-06-18",
+      "passive_scope_boundary_note": "该窗口跨越市场回购现金统计边界，不能与旧钱包收币估值混为同一种金额。",
+      "passive_scope_note": "6月17日API仍标旧BSC估值，6月18日起才观察到Aster成交现金。市场买回形成间接买压；veASTER奖励归参与者，储备销毁另列，不重复加回成交额。",
+      "annualization_note": "按市场买回成交速度年化；储备销毁数量和质押奖励不加到现金分子，跨6月18日统计边界保持未知。",
+      "direct_distributions_require_staking": true
+    },
+    "business": "永续和现货交易费、部分特殊模式费用及Spot上币费。当前费用源仅显示Aster Perps，含APX前身历史；现货费用覆盖不完整。普通永续funding由多空互付，不是平台手续费。",
+    "sustainability": "真实交易付费支持回购，依赖交易量、波动率、杠杆需求和市场份额；补贴与激励可能吸引短期量。应观察回购成交、佣金返还和奖励释放能否随低活跃市场维持。",
+    "allocations": [
+      {
+        "label": "空投 / 社区奖励",
+        "pct": 53.5
+      },
+      {
+        "label": "生态 / 社区（含APX迁移）",
+        "pct": 30
+      },
+      {
+        "label": "金库",
+        "pct": 7
+      },
+      {
+        "label": "团队 / 顾问",
+        "pct": 5
+      },
+      {
+        "label": "流动性 / 上市",
+        "pct": 4.5
+      }
+    ],
+    "allocation_note": "原始8B分配。团队5%不是当前团队库存；官方表无独立投资人类别，其权益和余额未知，不能记为0。APX迁移包含在生态30%。",
+    "supply_note": "BSC合约构造时铸造8B，无公开mint入口；销毁是转dead，因此totalSupply仍8B。团队cliff延至2027-09-17，40个月每月10M为现行归属计划；储备销毁优先削减团队库存。生态旧线性解锁改为每周450K质押池释放，另有可调整空投、APX迁移和金库使用。",
+    "supply_ledger": {
+      "complete": false,
+      "next365_unlock_tokens": null,
+      "next365_reserve_rewards_tokens": null,
+      "next365_new_mint_tokens": 0,
+      "note": "当前合约无公开增发入口，奖励来自既有池；自由流通释放和完整储备销毁日台账未齐。"
+    },
+    "scenario_release_tokens": null,
+    "scenario_note": "团队月度计划、生态奖励速度和未披露空投/金库分别展示，不把回购金额直接扣成净供应变化。",
+    "zero_before": {},
+    "events": [
+      {
+        "date": "2025-09-17",
+        "title": "ASTER TGE / 8B原始分配",
+        "status": "官方分配",
+        "source": "https://docs.asterdex.com/usdaster-token/tge",
+        "note": "空投704M及流动性360M计划TGE解锁；不是全量已进入市场证明。"
+      },
+      {
+        "date": "2025-10-10",
+        "title": "官方披露首批100M回购完成",
+        "status": "完成披露",
+        "source": "https://x.com/Aster_DEX/status/1976740728434053197",
+        "note": "该日期为披露日，不替代首次实际买单日期；美元成交成本未核。"
+      },
+      {
+        "date": "2025-10-31",
+        "title": "历史买回量半销毁 / 半锁定空投",
+        "status": "旧政策",
+        "source": "https://x.com/Aster_DEX/status/1984195414879576129",
+        "note": "不同于2026-06-17以后买回全发veASTER并另烧储备的政策。"
+      },
+      {
+        "date": "2026-03-30",
+        "title": "生态释放改为每周450K质押奖励",
+        "status": "官方说明",
+        "source": "https://x.com/Aster_DEX/status/2038602264437489700",
+        "note": "旧月度线性仅执行2025-10至2026-01；450K是旧储备分发速度，不是新增铸币。"
+      },
+      {
+        "date": "2026-06-17",
+        "title": "99%费用TWAP买回 + 等量储备销毁",
+        "status": "新机制",
+        "source": "https://x.com/Aster_DEX/status/2067217075089867086",
+        "note": "12:00UTC开始；买回币归veASTER，储备双周销毁。API纯现金观察边界为6月18日。"
+      },
+      {
+        "date": "2026-09-01",
+        "title": "团队锁定期延期一年",
+        "status": "官方公告",
+        "source": "https://x.com/Aster_DEX/status/2094696765257859532",
+        "note": "原2026-09-17延至2027-09-17；延期不是当天实际销毁。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "官方现行分配、回购与储备销毁",
+        "url": "https://docs.asterdex.com/usdaster-token/tokenomics"
+      },
+      {
+        "title": "官方质押排放参数",
+        "url": "https://docs.asterdex.com/aster-chain/staking"
+      },
+      {
+        "title": "市场买回成交适配器（固定版本）",
+        "url": "https://github.com/DefiLlama/dimension-adapters/blob/e40c2addfa276cc12ef7d2752f17142ead734a48/fees/aster-spot/index.ts"
+      },
+      {
+        "title": "永续费用适配器（收入未发布）",
+        "url": "https://github.com/DefiLlama/dimension-adapters/blob/d40b4ef1fe482eb6f52b18a38e42360967670649/fees/apollox/index.ts"
+      },
+      {
+        "title": "本次政策来源与抓取记录",
+        "url": "../research/aster-evidence.json"
+      },
+      {
+        "title": "本次官方成交审核 JSON（含金额差异）",
+        "url": "../data/aster-buyback-audit.json"
+      }
+    ],
+    "flow": {
+      "revenue_is_income": true,
+      "mode": "buyback_staking_reserve_burn",
+      "fees_label": "永续手续费（已覆盖部分）",
+      "revenue_label": "协议所得收入（未取得）",
+      "funding_label": "市场回购成交额",
+      "outcome_label": "买回币 → veASTER奖励",
+      "other_label": "储备 → 永久移除（已核部分）",
+      "origins": "当前API覆盖永续费用；现货、上币及部分产品费用未完整纳入。",
+      "funding_rule": "现行政策：99%日平台费TWAP买回。这里金额来自实际BUY成交，展示的永续费用范围不能替代完整平台分母。",
+      "funding_note": "买回钱包成交名义USDT支出；不是用户质押到账收益，也未逐笔重建资金来源和佣金。",
+      "outcome_note": "买回的ASTER用于veASTER参与者奖励。另按买回数量从锁定储备等量销毁，二者分开记录。",
+      "composition_axis": "products",
+      "cautions": [
+        "实际回购成交与储备转dead不能当成两份现金收入。",
+        "储备销毁削减未来潜在稀释，不再从本已不含该储备的流通量扣一次。"
+      ],
+      "source_note_url": "../research/aster-evidence.json"
+    },
+    "analysis": {
+      "headline": "ASTER有真实市场回购，但长期价值还取决于储备销毁能否覆盖奖励和其他释放。",
+      "business": "当前能核查永续手续费与市场买回成交；协议收入未拆返佣，现货费覆盖不齐，收入强烈依赖交易活跃度、费率与份额。",
+      "allocation": "原始8B中空投53.5%、生态30%、金库7%、团队5%、流动性4.5%；投资人未单列，当前余额不能由初始比例替代",
+      "future": "生态每周450K旧储备奖励为延续情景，团队cliff延至2027-09-17；空投、APX迁移、金库和实际奖励存在未披露变化，完整未来流通未知",
+      "supplyEffect": "市场买回形成需求，锁定储备销毁减少未来可释放库存；奖励分发与销毁分开统计。只有部分已核burn样本，完整净供应变化仍待核",
+      "event_date": "2026-06-17"
+    },
+    "research_reviewed_on": "2026-10-14"
+  }
+]

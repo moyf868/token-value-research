@@ -1,0 +1,50 @@
+{
+  "verified_on": "2026-10-03",
+  "note": "额外分配接口随在线刷新更新，保留独立抓取时间、响应哈希和归档；失败保留旧响应与真实日期，窗口缺日则未知。verified_on是政策复核日期，不随日更自动推进。",
+  "records": [
+    {
+      "url": "https://api.llama.fi/summary/fees/jupiter?dataType=dailyProtocolRevenue",
+      "retrieved_at": "2026-12-21T20:04:52.823736+00:00",
+      "sha256": "68f1105248d9c76e54a3ad5f3fea24b8ecafe0a8fdc39d99ea9c5d7f9264517b",
+      "response_path": "../data/responses/68f1105248d9c76e54a3ad5f3fea24b8ecafe0a8fdc39d99ea9c5d7f9264517b.json",
+      "ticker": "JUP",
+      "kind": "protocol",
+      "status": "fresh",
+      "stored_sha256": "68f1105248d9c76e54a3ad5f3fea24b8ecafe0a8fdc39d99ea9c5d7f9264517b",
+      "fetched_at": "2026-12-21T20:04:52.823736+00:00"
+    },
+    {
+      "url": "https://api.llama.fi/summary/fees/jupiter?dataType=dailySupplySideRevenue",
+      "retrieved_at": "2026-12-21T20:04:52.729510+00:00",
+      "sha256": "4004b1141364c8c9f7afe92c22f132ba59d337e930266e7752ef99e3a2c1e857",
+      "response_path": "../data/responses/4004b1141364c8c9f7afe92c22f132ba59d337e930266e7752ef99e3a2c1e857.json",
+      "ticker": "JUP",
+      "kind": "supply",
+      "status": "fresh",
+      "stored_sha256": "4004b1141364c8c9f7afe92c22f132ba59d337e930266e7752ef99e3a2c1e857",
+      "fetched_at": "2026-12-21T20:04:52.729510+00:00"
+    },
+    {
+      "url": "https://api.llama.fi/summary/fees/raydium?dataType=dailyProtocolRevenue",
+      "retrieved_at": "2026-12-21T20:04:54.634815+00:00",
+      "sha256": "be80ac16c61c9b69f22c99006c6593b8067fd8cf9787e0b1e2394c98a9de7da2",
+      "response_path": "../data/responses/be80ac16c61c9b69f22c99006c6593b8067fd8cf9787e0b1e2394c98a9de7da2.json",
+      "ticker": "RAY",
+      "kind": "protocol",
+      "status": "fresh",
+      "stored_sha256": "be80ac16c61c9b69f22c99006c6593b8067fd8cf9787e0b1e2394c98a9de7da2",
+      "fetched_at": "2026-12-21T20:04:54.634815+00:00"
+    },
+    {
+      "url": "https://api.llama.fi/summary/fees/raydium?dataType=dailySupplySideRevenue",
+      "retrieved_at": "2026-12-21T20:04:54.821267+00:00",
+      "sha256": "dfbab2c08461309800f40041a979e718812dbbc75d4b7423259e5ce1a45f3e3f",
+      "response_path": "../data/responses/dfbab2c08461309800f40041a979e718812dbbc75d4b7423259e5ce1a45f3e3f.json",
+      "ticker": "RAY",
+      "kind": "supply",
+      "status": "fresh",
+      "stored_sha256": "dfbab2c08461309800f40041a979e718812dbbc75d4b7423259e5ce1a45f3e3f",
+      "fetched_at": "2026-12-21T20:04:54.821267+00:00"
+    }
+  ]
+}

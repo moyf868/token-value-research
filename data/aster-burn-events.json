@@ -1,0 +1,51 @@
+{
+  "verified_on": "2026-10-21",
+  "complete_history": false,
+  "note": "由已核官方披露登记样本，执行量与日期由交易/收据/区块重算；金额不在清单里估填。",
+  "records": [
+    {
+      "transaction_hash": "0x1cd60484bd722f9a68b33e8b058dabcccd937a48a3b0fce4d7669fe475018a56",
+      "from_address": "0x59d851621827dc1dd9e74d13b36d6de1abc03b19",
+      "burn_kind": "matched_reserve_burn",
+      "official_source": "https://x.com/Aster_DEX/status/2071494935946416350"
+    },
+    {
+      "transaction_hash": "0x633f1127e9dd9d29ba400e48722631a950f43b84b5f0671ae319bef500e1d34c",
+      "from_address": "0x59d851621827dc1dd9e74d13b36d6de1abc03b19",
+      "burn_kind": "aster_denominated_fee_reconciliation",
+      "official_source": "https://x.com/Aster_DEX/status/2091791502557290802"
+    },
+    {
+      "transaction_hash": "0x38ce07581252f5e8c380229ed1020341b37ffa152182f984549e3dbc184bb31c",
+      "from_address": "0x59d851621827dc1dd9e74d13b36d6de1abc03b19",
+      "burn_kind": "matched_reserve_burn",
+      "official_source": "https://x.com/Aster_DEX/status/2091791502557290802"
+    },
+    {
+      "transaction_hash": "0x973c4258d4ad4ed24f1bce6c1485cc69899098012808a65c967356a00d51ede1",
+      "from_address": "0x59d851621827dc1dd9e74d13b36d6de1abc03b19",
+      "burn_kind": "matched_reserve_burn",
+      "official_source": "https://x.com/Aster_DEX/status/2107128799771124169"
+    },
+    {
+      "transaction_hash": "0x81197183c9df68f8128f0956001ec6cb008a6f9bdd0ee1bb72fc59ac04d40104",
+      "from_address": "0x59d851621827dc1dd9e74d13b36d6de1abc03b19",
+      "burn_kind": "matched_reserve_burn",
+      "official_source": "https://x.com/Aster_DEX/status/2112076340463816835",
+      "reviewed_on": "2026-10-21",
+      "official_evidence": {
+        "title": "burn-oct19-original",
+        "url": "https://x.com/Aster_DEX/status/2112076340463816835",
+        "retrieved_at": "2026-10-21T15:17:24.503752+00:00",
+        "http_status": 200,
+        "origin_url": "https://x.com/Aster_DEX/status/2112076340463816835",
+        "published_at": "2026-10-19T07:00:14+00:00",
+        "author": "Aster_DEX",
+        "evidence": "issuer_statement_original_html",
+        "response_path": "../data/responses/cd943a7686fff155f2f1d36af8c677960f8330d4e04b02594e75460f1033e221.txt",
+        "sha256": "cd943a7686fff155f2f1d36af8c677960f8330d4e04b02594e75460f1033e221",
+        "stored_sha256": "cd943a7686fff155f2f1d36af8c677960f8330d4e04b02594e75460f1033e221"
+      }
+    }
+  ]
+}
