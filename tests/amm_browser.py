@@ -1,12 +1,15 @@
 """Run with local preview on port 8876. No explorer requests."""
 from pathlib import Path
-from datetime import date, timedelta
+from datetime import date, timedelta, datetime, timezone
 import json
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'http://127.0.0.1:8876/web/'
 catalog = json.loads((ROOT/'data/amm-buybacks/catalog.json').read_text())['projects']
+approved=json.loads((ROOT/'data/confirmed-buybacks.json').read_text())['assets']
+catalog=[x for x in catalog if x['symbol'] in approved]
+assert len(catalog)==len(approved) and all(x['counts'].get('direct') for x in catalog)
 errors, requests = [], []
 
 def setup(browser, width, height):
@@ -21,29 +24,134 @@ def check(page, test, message=''):
     assert page.evaluate(test),message or test
 
 def select(page,s):
-    page.select_option('#token-selector',s)
+    if page.evaluate('location.hash')!='#buybacks/'+s:
+        page.locator('#chain-rows [data-symbol="'+s+'"]').click()
     page.wait_for_function('s=>location.hash==="#buybacks/"+s',arg=s)
-    page.wait_for_selector('.amm-stats,.amm-empty')
+    page.wait_for_function('s=>document.querySelector("#chain-title").textContent.startsWith(s+" ·")',arg=s)
+    page.wait_for_selector('#chain-trades .amm-stats,#chain-trades .amm-empty')
 
 def no_overflow(page):
     check(page,'document.documentElement.scrollWidth<=innerWidth+1',page.url)
+
+def terminal_swaps(browser,width,symbol,expected,points,marker_count):
+    """Check transaction and scatter counts independently, including shared hashes."""
+    p=setup(browser,width,860)
+    p.goto(BASE+'#buybacks/'+symbol)
+    p.wait_for_selector('#chain-trades .amm-trade')
+    p.locator('#chain-trades [data-span=all]').click()
+    p.wait_for_selector('.amm-body:not([aria-busy]) .amm-trade')
+    root=ROOT/'data/amm-buybacks'
+    item=next(p for p in json.loads((root/'catalog.json').read_text())['projects'] if p['symbol']==symbol)
+    rows=[r for m in item['months'] for r in json.loads((root/symbol/(m['key']+'.json')).read_text())]
+    ids=[r[1] for r in reversed(rows)]
+    assert len(ids)==len(set(ids))==expected and sum(len(r[-1])for r in rows)==points
+    assert p.locator('.amm-trade').count()==5
+    assert [a.get_attribute('href').split('/tx/')[1].split('#')[0]for a in p.locator('.amm-trade a').all()]==ids[:5]
+    n=5
+    while n<len(ids):
+        p.locator('.amm-more').click()
+        n=min(n+20,len(ids))
+        assert p.locator('.amm-trade').count()==n
+    assert not p.locator('.amm-more').count()
+    p.locator('.amm-open').first.click()
+    assert ids[0] in p.locator('.amm-expanded .amm-hash a').first.inner_text()
+    no_overflow(p)
+    assert p.locator('.amm-markers [data-change]').count()==marker_count
+    p.locator('.amm-markers [data-change]').last.click()
+    assert p.locator('.amm-selection a').first.get_attribute('href')==item['changes'][-1]['url']
+    for ix,meta in enumerate(item['pools']):
+        p.locator('.amm-pool').select_option(str(ix),force=True)
+        assert p.locator('.amm-pool-row').count()==1
+        assert p.locator('.amm-pool-row a').last.get_attribute('href')==meta['url']
+        c=p.locator('.amm-plot canvas')
+        c.evaluate("el=>el.scrollIntoView({block:'center'})")
+        pos=c.evaluate("""el=>{const d=el.getContext('2d').getImageData(0,0,el.width,el.height).data;
+            for(let i=0;i<d.length;i+=4)if(d[i+1]>200&&d[i+1]-d[i]>55&&d[i+3]>95)
+                return {x:i/4%el.width,y:Math.floor(i/4/el.width)}}""")
+        assert pos
+        c.click(position=pos)
+        p.wait_for_selector('#channel-flow .tx-focus')
+        h=p.locator('.amm-selection .amm-hash a').first.get_attribute('href').split('/tx/')[1].split('#')[0]
+        assert any(r[1]==h and any(q[0]==ix for q in r[-1]) for r in rows)
+        p.get_by_role('button',name='回到散点').click()
+        no_overflow(p)
+    p.locator('.amm-pool').select_option('-1',force=True)
+    out=(ROOT/'web'/item['guide']).resolve().parents[3]/'acceptance'/symbol.lower()
+    shot=out/(symbol+'-direct-'+str(width)+'.jpg')
+    if out.is_dir() and not shot.exists():
+        p.locator('#chain-detail').screenshot(path=str(shot),quality=80)
+    for m in item['months']:
+        first=datetime.fromtimestamp(m['first'],tz=timezone.utc).date().isoformat()
+        last=datetime.fromtimestamp(m['last'],tz=timezone.utc).date().isoformat()
+        total=m['n']
+        p.locator('.amm-range input').first.fill(first)
+        p.locator('.amm-range input').last.fill(last)
+        p.locator('.amm-range button').click()
+        p.wait_for_selector('.amm-body:not([aria-busy]) .amm-trade')
+        assert int(p.locator('.amm-stats dd').first.inner_text().split(' / ')[0].replace(',',''))==total
+    p.close()
+    print(symbol,width,len(item['pools']),expected,points,'markers, paging, links, months, width OK')
 
 def run():
   with sync_playwright() as pw:
     browser=pw.chromium.launch()
     p=setup(browser,1340,960)
     p.goto(BASE)
-    p.wait_for_selector('#comparison-body [data-token=SKY]')
-    assert not [u for u in requests if '/SKY/' in u and '/amm-buybacks/' in u]
-    assert p.locator('#comparison-body > tr[data-symbol]').count()==len(catalog)
-    assert p.locator('#comparison-body > tr[data-symbol]').evaluate_all('a=>a.map(r=>r.dataset.symbol)')==[x['symbol'] for x in catalog]
-    assert p.locator('#token-selector option').count()==len(catalog)+1
-    p.locator('#comparison-body [data-token=SKY]').click()
-    p.wait_for_selector('tr[data-symbol=SKY] + .detail-host #panel-buybacks')
-    assert p.locator('#comparison-body [data-token=SKY]').get_attribute('aria-expanded')=='true'
-    assert p.locator('#comparison-body tr[data-symbol=SKY] .market-value').count()==3
-    assert all('—' not in x for x in p.locator('#comparison-body tr[data-symbol=SKY] .market-value').all_text_contents())
-    assert p.locator('.amm-range input').first.input_value()==p.locator('#range-start').input_value()
+    p.wait_for_selector('#comparison-body [data-token=HYPE]')
+    core=set('HYPE PUMP UNI JUP RAY CAKE BNB AAVE ASTER'.split())
+    assert set(p.locator('#comparison-body > tr[data-symbol]').evaluate_all('a=>a.map(r=>r.dataset.symbol)'))==core
+    assert p.locator('#token-selector option').count()==10
+    assert p.locator('[data-sort=marketCap]').locator('..').get_attribute('aria-sort')=='descending'
+    assert not [u for u in requests if 'amm-buybacks/' in u]
+    p.screenshot(path='/private/tmp/fund-view.png')
+    for sym in core:
+        p.select_option('#token-selector',sym)
+        p.wait_for_selector('#panel-flow')
+        assert sym in p.locator('#detail h2').first.inner_text()
+    p.select_option('#token-selector','HYPE')
+    p.click('#chain-tab')
+    p.wait_for_selector('#chain-rows [data-symbol=SKY]')
+    assert not p.locator('#perps').count() and '永续' not in p.locator('#chain-panel').inner_text()
+    assert p.locator('#chain-table th').count()==7
+    assert p.locator('#chain-rows tr').evaluate_all('rs=>rs.every(r=>[...r.cells].reduce((n,c)=>n+c.colSpan,0)===7)')
+    assert not any('confirmed-buybacks.json' in url for url in requests)
+    assert '—' not in p.locator('#chain-rows').inner_text()
+    p.click('#channel-help summary')
+    assert p.locator('#channel-help dl').is_visible()
+    p.click('#channel-help summary')
+    names=lambda:set(p.locator('#chain-rows a').evaluate_all('a=>a.map(r=>r.dataset.symbol)'))
+    assert set(approved)|{'HYPE','UNI','RAY','JUP','AAVE','PUMP'}<=names()
+    p.click('[data-group="book"]')
+    assert names()=={'HYPE'}
+    p.click('#chain-rows a')
+    p.wait_for_selector('.book-table tbody tr')
+    assert p.locator('.book-table tbody tr').count()==5
+    p.click('#chain-trades button')
+    assert p.locator('.book-table tbody tr').count()==25
+    p.click('[data-group="linked"]')
+    assert {'UNI','JUP','AAVE','PUMP'}<=names()
+    select(p,'UNI')
+    p.wait_for_selector('.amm-trade')
+    assert '133 / 167' in p.locator('#chain-summary').inner_text()
+    p.click('[data-group="other"]')
+    assert 'RAY' not in names() and names()
+    p.click('[data-group="steady"]')
+    assert set(approved)|{'RAY'}<=names()
+    select(p,'RAY')
+    p.wait_for_selector('.amm-trade')
+    assert '149 / 168' in p.locator('#chain-summary').inner_text()
+    for cls in ['.amm-method','.amm-sample']:
+        assert not p.locator(cls).evaluate('e=>e.open')
+        p.locator(cls+' > summary').click()
+        assert p.locator(cls).evaluate('e=>e.open')
+        p.locator(cls+' > summary').click()
+    assert not p.locator('.amm-overview').is_visible()
+    p.click('#chain-close')
+    p.click('[data-group="all"]')
+    p.evaluate('window.scrollTo(0,0)')
+    p.screenshot(path='/private/tmp/chain-view.png')
+    p.select_option('#chain-sort','days')
+    select(p,'SKY')
     p.wait_for_selector('.amm-trade')
     assert len([u for u in requests if '/amm-buybacks/SKY/' in u])==2
     assert p.locator('.amm-trade').count()==5
@@ -63,7 +171,8 @@ def run():
        return {x:i/4%el.width,y:Math.floor(i/4/el.width)}}""")
     assert px
     c.click(position=px)
-    p.wait_for_selector('.amm-tip:visible')
+    p.wait_for_selector('#channel-flow .tx-focus')
+    p.get_by_role('button',name='回到散点').click()
     p.screenshot(path='/private/tmp/amm-desktop.jpg')
     old=p.locator('.amm-range input').first.input_value()
     box=c.bounding_box()
@@ -82,20 +191,26 @@ def run():
     p.click('.amm-range button')
     p.wait_for_function("()=>document.querySelector('.amm-stats dd')?.textContent==='284 / 284'")
     assert '937,200' in p.locator('.amm-stats').inner_text()
+    p.click('#fund-tab')
+    assert p.locator('#token-selector').input_value()=='HYPE'
     p.click('[data-days="7"]')
     cutoff=json.loads((ROOT/'data/dashboard-lite.json').read_text())['completed_day_cutoff_utc']
     start=(date.fromisoformat(cutoff)-timedelta(days=6)).isoformat()
     p.wait_for_function("""([a,b])=>document.querySelector('[data-days="7"]').getAttribute('aria-pressed')==='true'
         && document.querySelector('#range-start').value===a && document.querySelector('#range-end').value===b
-        && document.querySelector('.amm-range input').value===a && document.querySelectorAll('.amm-range input')[1].value===b""",arg=[start,cutoff])
+        && document.querySelector('#chain-trades .amm-range input').value==='2026-12-14'""",arg=[start,cutoff])
     p.click('#close-detail')
     assert not p.locator('#detail').is_visible()
     p.click('[data-days="30"]')
     p.wait_for_selector('[data-days="30"][aria-pressed="true"]')
+    p.click('#chain-tab')
+    p.wait_for_selector('#chain-detail')
+    assert p.locator('#chain-sort').input_value()=='days'
+    assert p.locator('.amm-range input').first.input_value()=='2026-12-14'
     for proj in catalog:
         s=proj['symbol']
         select(p,s)
-        assert p.locator('#token-selector').input_value()==s
+        assert s in p.locator('#chain-title').inner_text()
         no_overflow(p)
         if s in ('COW','LINK'):
             wallet=p.locator('#panel-buybacks .wallet-summary')
@@ -134,12 +249,13 @@ def run():
                 assert p.locator('.amm-pool-row').count()==1
             print(s,kind,count,'OK')
         assert all_pools==set(range(len(proj['pools'])))
-    select(p,'UNI')
+    p.click('#fund-tab')
+    p.select_option('#token-selector','BNB')
     assert p.locator('.detail-tabs button').all_text_contents()[:2]==['收入流向','回购计划与执行']
     p.click('#tab-flow')
     p.press('#tab-flow','ArrowRight')
     assert p.locator('#panel-buybacks').is_visible()
-    for tab in ['supply','history','sources','conclusion','flow']:
+    for tab in ['supply','sources','flow']:
         p.click('#tab-'+tab)
         assert p.locator('#panel-'+tab).is_visible()
     p.click('#close-detail')
@@ -159,13 +275,16 @@ def run():
     m.locator('.amm-open').first.tap()
     no_overflow(m)
     m.set_viewport_size({'width':320,'height':720})
-    for s in ['SKY','PUMP','AAVE','UNI','HYPE']:
+    for s in ['SKY','AVNT','MNDE','AETH','OLY']:
         select(m,s)
         if s!='HYPE':
             if not m.locator('.amm-open').count():
                 m.locator('[data-span=all]').tap()
             m.locator('.amm-open').first.tap()
         no_overflow(m)
+    for width in [1360,375]:
+        terminal_swaps(browser,width,'HORIZON',719,721,4)
+        terminal_swaps(browser,width,'STAX',42,42,1)
     browser.close()
     assert not errors,errors
     print('PASS • no page errors • original tabs, pool links, lazy loading, pagination, chart, drag, time windows, mobile')

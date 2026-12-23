@@ -108,6 +108,34 @@ HASH=r'0x[0-9A-Fa-f]{64}'
 B58=r'[1-9A-HJ-NP-Za-km-z]'
 # PoolKey identities verified for this archive. Unseen shared pools need separate review.
 V4_PAIRS={
+    '0x37fa6a54975cdc6549ee0862df514515077e30a727ce409ab8c891bdcd78d822':('TITANX', 'TXS'),
+    '0x13da7a3d0fa5fb55ba192efea44e00a8ae2c563e28be5dc68b43d0f9db95abdd':('H420', 'BTJ'),
+    '0xb596f786d2c98d7641d1bc1256cbf5f1435c8b8b0aa9766a73d9bec1e5c26e2c':('ALXNDRIA', 'ACHILLES'),
+    '0x8db111fda9df681a70fed908e10ab52a391ef4a5ae5f937cebf9a0f7ecbbdfe8':('H420', 'EOS'),
+    '0xd9aa24b84d61025ce0d7c1536382ed98235e7084a54d4dcf8771aa505946f8ee':('BST', 'BOS'),
+    '0x5643e1f0d8220401c60bed3637f39637d29e389a6f362d1a54e809e5f23dce04':('AU', 'VTECH'),
+    '0x424283b367104a7e3eb9f4564c89756dfcdd1f6bad1a4a1529c31993342a3fbb':('BTJ', 'BST'),
+    '0xcc51f0755b21cb66adb6ca1aff38a7545dfc54e39e58d692bb06c327fb04ce11':('H420', 'MUNCH'),
+    '0xe7f34d84826be58565e9159eef823c7919a9718c950c306fef6214a724b2fdd5':('BDX', 'TBTC'),
+    '0xe6f7a788650b2cd476fdd5b45d6b62ad3dbf8dd2eab20db78b7ea3e9360922e7':('OMEGA', 'A8'),
+    '0x21f6a8cacf76edc0c59752d4119c4013a132f3e1510bd6efa828229578ef913b':('H420', 'EF'),
+    '0x2b692e758a30f6e5bda579cbd7752c4ab859bff14829ff63d69f6e7b9ded6b46':('DRAGONX', 'APEXIONX'),
+    '0x3f3b405f8f4704d230137ed0c6767bc3e4e257fece852800010c310c382982e5':('H420', 'S420'),
+    '0x31d65123187f26a00dd5fd0ef59991c0f4c6d2f1601d5142a5ffe7749cc98345':('AU', 'SYM'),
+    '0xc67f95123c82b39cc09dea487d54dad669a64fe0c60510ce42bc6fe8db34be3c':('DRAGONX', 'ERIKX'),
+    '0x6ea993179ba800970e64c6c3c7753089558eb75d41342a1ceaa6e9239bc20943':('SMOKE', 'LOUNGE'),
+    '0x3b853f6d353b9b1c76a9a90593cd983ae04cab8d8f4712819d1352ff836e5c3e':('BTJ', 'SHAGGY'),
+    '0x541b21baf612d20a60b5203a99e44718bae0f2ef79d148b547c2b22f677e1e71':('BTJ', 'W'),
+    '0x11ee379d3159994f0201c5720aad778a0742d3db09db75a4f915bb67608dbc0d':('BTJ', 'CHEW'),
+    '0x0e8d3cd4c671a3cbc72055d685e01d091a0cf4027134526aabba5667b73d92ba':('ETH', 'BILLD'),
+    '0x8b58b8cdac44c450ffd08888ed22e80f1735f53e90c564cc9778cbc024fb449c':('ETH', 'AETH'),
+    '0x86c7d11242f66801f08cb4c3fbcb104df2251cb625a266d50771556b5fffa203':('TITANX', 'SREY0X'),
+    '0xe6d6228aa8cc589be06e72bc2bf4ed0a3ec7e0acdcffd519f977333b3f817c22':('TXS', 'BSX'),
+    '0x089e1e151228a921d00bd94f25eae216a607b1cf8c3fed8dd865450878134b58':('ERIKX', 'ALXNDRIA'),
+    '0x18adf6fa633dfadb0aaa108b5773f9a878b293ee180c6b7da8db9a3f88c3bfcf':('ETH','USOCKS'),
+    '0xf6187f124e9aca0628d50a59d1c81538a4f961edee92227af5145f1e9f0ca370':('ETH','DNA'),
+    '0xefc18ac111d3cc075f7518574971951fc5907ab2e802cc2617f267a32240aa3e':('ETH','CC'),
+    '0xddf0d866aead57acd0f1e78094eaf2fe480f63452f64a70cad02ec238ece81bb':('ETH','OLY'),
     '0x230ecd3c25b44af30db59c15f70df7794eb13f67a200f230b7400daa96fe804d': ('ETH','FWA'),
     '0x4bc5c4f252776c4a87047884f42bfa6f7ba98599d30a22496648b9f660354355': ('ETH', 'LINK'),
     '0x50ae33c238824aa1937d5d9f1766c487bca39b548f8d957994e8357eeeca3280': ('USDC', 'LINK'),
@@ -149,6 +177,12 @@ EKUBO_PAIRS={
     '0x5140fda1dac210b280a184953b8977277599acccba7824f425b6db2f36749e09':('BOLD', 'EKUBO'),
 }
 
+FAMILY46=('BILLD', 'AETH', 'SREY0X', 'BSX', 'ALXNDRIA')
+FAMILY46_POOLS=('0x0e8d3cd4c671a3cbc72055d685e01d091a0cf4027134526aabba5667b73d92ba', '0x8b58b8cdac44c450ffd08888ed22e80f1735f53e90c564cc9778cbc024fb449c', '0x86c7d11242f66801f08cb4c3fbcb104df2251cb625a266d50771556b5fffa203', '0xe6d6228aa8cc589be06e72bc2bf4ed0a3ec7e0acdcffd519f977333b3f817c22', '0x089e1e151228a921d00bd94f25eae216a607b1cf8c3fed8dd865450878134b58')
+
+FAMILY48=('TXS', 'BTJ', 'ACHILLES', 'EOS', 'BOS', 'VTECH', 'BST', 'MUNCH', 'TBTC', 'A8', 'EF', 'APEXIONX', 'S420', 'SYM', 'ERIKX', 'LOUNGE', 'SHAGGY', 'W', 'CHEW')
+FAMILY48_POOLS=('0x37fa6a54975cdc6549ee0862df514515077e30a727ce409ab8c891bdcd78d822', '0x13da7a3d0fa5fb55ba192efea44e00a8ae2c563e28be5dc68b43d0f9db95abdd', '0xb596f786d2c98d7641d1bc1256cbf5f1435c8b8b0aa9766a73d9bec1e5c26e2c', '0x8db111fda9df681a70fed908e10ab52a391ef4a5ae5f937cebf9a0f7ecbbdfe8', '0xd9aa24b84d61025ce0d7c1536382ed98235e7084a54d4dcf8771aa505946f8ee', '0x5643e1f0d8220401c60bed3637f39637d29e389a6f362d1a54e809e5f23dce04', '0x424283b367104a7e3eb9f4564c89756dfcdd1f6bad1a4a1529c31993342a3fbb', '0xcc51f0755b21cb66adb6ca1aff38a7545dfc54e39e58d692bb06c327fb04ce11', '0xe7f34d84826be58565e9159eef823c7919a9718c950c306fef6214a724b2fdd5', '0xe6f7a788650b2cd476fdd5b45d6b62ad3dbf8dd2eab20db78b7ea3e9360922e7', '0x21f6a8cacf76edc0c59752d4119c4013a132f3e1510bd6efa828229578ef913b', '0x2b692e758a30f6e5bda579cbd7752c4ab859bff14829ff63d69f6e7b9ded6b46', '0x3f3b405f8f4704d230137ed0c6767bc3e4e257fece852800010c310c382982e5', '0x31d65123187f26a00dd5fd0ef59991c0f4c6d2f1601d5142a5ffe7749cc98345', '0xc67f95123c82b39cc09dea487d54dad669a64fe0c60510ce42bc6fe8db34be3c', '0x6ea993179ba800970e64c6c3c7753089558eb75d41342a1ceaa6e9239bc20943', '0x3b853f6d353b9b1c76a9a90593cd983ae04cab8d8f4712819d1352ff836e5c3e', '0x541b21baf612d20a60b5203a99e44718bae0f2ef79d148b547c2b22f677e1e71', '0x11ee379d3159994f0201c5720aad778a0742d3db09db75a4f915bb67608dbc0d')
+
 def check_leg(e,l,symbol):
     """No protocol metrics are inferred from settlement totals, prices, names or burn events."""
     tx=e.get('id','')
@@ -159,7 +193,87 @@ def check_leg(e,l,symbol):
     address=l.get('pool','')
     require(re.fullmatch(B58+'{32,44}' if sol else ADDR,address),f'bad pool {address}')
     pid=l.get('poolId')
-    if symbol in ('ARROWFARM','PACKD') or l.get('output') in ('ARROWFARM','PACKD') or address.lower() in ('0x8366a39cc670b4001a1121b8f6a443a643e40951','0x81af43b4a865633cd16c9758569cdb5846c54caf'):
+    if symbol=='STAX' or l.get('output')=='STAX' or address.lower()=='0x190bd81780e46124245d39774776be939bb8595b':
+        if __package__:from .buyback_v52 import check_leg as check_stax
+        else:from buyback_v52 import check_leg as check_stax
+        check_stax(e,l,symbol)
+    if symbol=='HORIZON' or l.get('output')=='HORIZON' or address.lower() in ('0x9dc41356d7076b554606bf47d42897bb57cf05bd','0xdbbdd48cc6769a69ece39e9f588d51c88bac7827'):
+        if __package__:from .buyback_v51 import check_leg as check_horizon
+        else:from buyback_v51 import check_leg as check_horizon
+        check_horizon(e,l,symbol)
+    if symbol in ('X28','SHOGUN') or l.get('output') in ('X28','SHOGUN') or address.lower() in ('0x99f60479da6a49d55eba34893958cdaacc710ee9','0x25850456e063e9106b3cd2346a665cd7e272ed9f'):
+        if __package__:from .buyback_v50 import check_leg as check_duo
+        else:from buyback_v50 import check_leg as check_duo
+        check_duo(e,l,symbol)
+    if symbol=='TITANX' or l.get('output')=='TITANX' or address.lower()=='0xc45a81bc23a64ea556ab4cdf08a86b61cdceea8b':
+        if __package__:from .buyback_v49 import check_leg as check_titanx
+        else:from buyback_v49 import check_leg as check_titanx
+        check_titanx(e,l,symbol)
+    if symbol in FAMILY46 or l.get('output') in FAMILY46 or pid in FAMILY46_POOLS:
+        if __package__:from .buyback_v46 import check_leg as check_family
+        else:from buyback_v46 import check_leg as check_family
+        check_family(e,l,symbol)
+    if symbol in FAMILY48 or l.get('output') in FAMILY48 or pid in FAMILY48_POOLS:
+        if __package__:from .buyback_v48 import check_leg as check_family
+        else:from buyback_v48 import check_leg as check_family
+        check_family(e,l,symbol)
+    if symbol=='USOCKS' or l.get('output')=='USOCKS' or pid=='0x18adf6fa633dfadb0aaa108b5773f9a878b293ee180c6b7da8db9a3f88c3bfcf':
+        if __package__:from .buyback_v45 import check_leg as check_usocks
+        else:from buyback_v45 import check_leg as check_usocks
+        check_usocks(e,l,symbol)
+    if symbol=='DNA' or l.get('output')=='DNA' or pid=='0xf6187f124e9aca0628d50a59d1c81538a4f961edee92227af5145f1e9f0ca370':
+        if __package__:from .buyback_v44 import check_leg as check_dna
+        else:from buyback_v44 import check_leg as check_dna
+        check_dna(e,l,symbol)
+    if symbol=='SHIB' or l.get('output')=='SHIB' or address.lower()=='0x5764a6f2212d502bc5970f9f129ffcd61e5d7563':
+        if __package__:from .buyback_v43 import check_leg as check_shib
+        else:from buyback_v43 import check_leg as check_shib
+        check_shib(e,l,symbol)
+    if symbol=='CC' or l.get('output')=='CC' or pid=='0xefc18ac111d3cc075f7518574971951fc5907ab2e802cc2617f267a32240aa3e':
+        if __package__:from .buyback_v42 import check_leg as check_cc
+        else:from buyback_v42 import check_leg as check_cc
+        check_cc(e,l,symbol)
+    if symbol=='OLY' or l.get('output')=='OLY' or pid=='0xddf0d866aead57acd0f1e78094eaf2fe480f63452f64a70cad02ec238ece81bb':
+        if __package__:from .buyback_v41 import check_leg as check_oly
+        else:from buyback_v41 import check_leg as check_oly
+        check_oly(e,l,symbol)
+    if symbol=='TORUS' or l.get('output')=='TORUS' or address.lower()=='0x7ff1f30f6e7eec2ff3f0d1b60739115bdf88190f':
+        if __package__:from .buyback_v40 import check_leg as check_torus
+        else:from buyback_v40 import check_leg as check_torus
+        check_torus(e,l,symbol)
+    if symbol in ('INFX','HYDRA') or l.get('output') in ('INFX','HYDRA') or address.lower() in ('0x6f6ff23cf120bdd3ea29f1bdf240bbdaed9f7bb7','0xf8f0ef9f6a12336a1e035adddbd634f3b0962f54'):
+        if __package__:from .buyback_v39 import check_leg as check_burn
+        else:from buyback_v39 import check_leg as check_burn
+        check_burn(e,l,symbol)
+    if symbol=='GONE' or l.get('output')=='GONE' or address.lower() in ('0x2cd15f5f2e9634f1a8a92f4a5e5a1313ae114d69','0x1d5f026cc3ba68da7251976d65c61a7351667a3a'):
+        if __package__:from .buyback_v38g import check_leg as check_gone
+        else:from buyback_v38g import check_leg as check_gone
+        check_gone(e,l,symbol)
+    if symbol=='PSTR' or l.get('output')=='PSTR' or address.lower()=='0xf01e7b40b9da303a0a097b69cd81c06c2c06b658':
+        if __package__:from .buyback_v36 import check_leg as check_pstr
+        else:from buyback_v36 import check_leg as check_pstr
+        check_pstr(e,l,symbol)
+    elif symbol in ('RHSTONK', 'BIT', 'BLACKSHEEP', 'RAINBOWHOOD') or l.get('output') in ('RHSTONK', 'BIT', 'BLACKSHEEP', 'RAINBOWHOOD') or pid in ('0x7a665a986c9873dfa704701d978cee175c5cbd3c22aeebcbc7c2d52821286abd', '0x9bfd0d73947c1e53000a38b023dab67920281308b294952f005acc68b6a3dd38', '0xdd77f89d88dc553e16c8dc68aace6bdecd049693a26e3612c17a3454eebd82bc', '0x1f3bc11644c152528ef9c9a3a9ee622232f49397d4ccf096651d3767d14fd4ef'):
+        if __package__:from .buyback_v38b import check_leg as check_bst
+        else:from buyback_v38b import check_leg as check_bst
+        check_bst(e,l,symbol)
+    elif symbol=='FAZE' or l.get('output')=='FAZE' or pid=='0xd9133187331e20885fd1b4ff2f18b892f94793ddaf808b1db6d4ef29ca58b943':
+        if __package__:from .buyback_v38f import check_leg as check_faze
+        else:from buyback_v38f import check_leg as check_faze
+        check_faze(e,l,symbol)
+    elif symbol=='OVER' or l.get('output')=='OVER' or address.lower()=='0x80e9c33608cdcfc6128b67cff270d8bf4b3a71be':
+        if __package__:from .buyback_v38 import check_leg as check_over
+        else:from buyback_v38 import check_leg as check_over
+        check_over(e,l,symbol)
+    elif symbol=='ELCAS' or l.get('output')=='ELCAS' or pid=='0xa12c7c302be7c5c450116b6a471ac1ad59c3005c61cf3f7bf639e396301497fa':
+        if __package__:from .buyback_v37 import check_leg as check_elcas
+        else:from buyback_v37 import check_leg as check_elcas
+        check_elcas(e,l,symbol)
+    elif symbol=='HEDGE' or l.get('output')=='HEDGE' or pid=='0xc5c73a17f81e15c4d9b076601476bbf751e0ab51a6eb7262da1b58e2913723be':
+        if __package__:from .buyback_v35 import check_leg as check_hedge
+        else:from buyback_v35 import check_leg as check_hedge
+        check_hedge(e,l,symbol)
+    elif symbol in ('ARROWFARM','PACKD') or l.get('output') in ('ARROWFARM','PACKD') or address.lower() in ('0x8366a39cc670b4001a1121b8f6a443a643e40951','0x81af43b4a865633cd16c9758569cdb5846c54caf'):
         if __package__:from .buyback_v34 import check_leg as check_rh
         else:from buyback_v34 import check_leg as check_rh
         check_rh(e,l,symbol)
@@ -197,7 +311,9 @@ def check_leg(e,l,symbol):
     elif address.lower()=='0x000000000004444c5dc75cb358380d2e3de08a90':
         require(V4_PAIRS.get(pid)==(l['input'],l['output']), f'unknown V4 pool or direction {tx}')
     elif address.lower()=='0x8366a39cc670b4001a1121b8f6a443a643e40951':
-        require(symbol=='PACKD' and pid=='0xf40adb78665275f2cdd62e06fc29d0a892c359790017612d198086ac6cd392ef','unknown Robinhood pool ID')
+        require((symbol,pid) in (('FAZE','0xd9133187331e20885fd1b4ff2f18b892f94793ddaf808b1db6d4ef29ca58b943'),('RHSTONK', '0x7a665a986c9873dfa704701d978cee175c5cbd3c22aeebcbc7c2d52821286abd'), ('BIT', '0x9bfd0d73947c1e53000a38b023dab67920281308b294952f005acc68b6a3dd38'), ('BLACKSHEEP', '0xdd77f89d88dc553e16c8dc68aace6bdecd049693a26e3612c17a3454eebd82bc'), ('RAINBOWHOOD', '0x1f3bc11644c152528ef9c9a3a9ee622232f49397d4ccf096651d3767d14fd4ef'),
+                                 ('ELCAS','0xa12c7c302be7c5c450116b6a471ac1ad59c3005c61cf3f7bf639e396301497fa'),('PACKD','0xf40adb78665275f2cdd62e06fc29d0a892c359790017612d198086ac6cd392ef'),
+                                 ('HEDGE','0xc5c73a17f81e15c4d9b076601476bbf751e0ab51a6eb7262da1b58e2913723be')),'unknown chain-specific pool ID')
     elif address.lower()==EKUBO_CORE:
         require(symbol=='EKUBO' and e.get('kind')=='direct' and EKUBO_PAIRS.get(pid)==(l['input'],l['output']),f'unknown Ekubo pool or direction {tx}')
         require(l.get('poolUrl')==f'https://prod-api.ekubo.org/pools/1/{EKUBO_CORE}/{pid}/key',f'wrong Ekubo pool key {tx}')
@@ -231,10 +347,45 @@ def write_json(path,obj):
         tmp.write_bytes(payload);tmp.replace(path)
     return hashlib.sha256(payload).hexdigest()[:16]
 
+def observed_windows(buckets):
+    """Separate primary and associated volumes in the research tab without replacing the old snapshot."""
+    from datetime import datetime, timezone
+    start=int(datetime(2026,11,24,tzinfo=timezone.utc).timestamp())
+    day=lambda t:datetime.fromtimestamp(t,timezone.utc).date().isoformat()
+    out={}
+    for kind in ('direct','linked'):
+        rows=[e for part in buckets.values() for e in part if e[3]==kind]
+        if not rows:continue
+        sample=[r for r in rows if start<=r[0]<start+28*86400]
+        counts=Counter(i for r in sample for i in sorted({leg[0]for leg in r[7]}))
+        main,hits=counts.most_common(1)[0]if counts else (None,0)
+        weeks=[[r for r in sample if (r[0]-start)//604800==w]for w in range(4)]
+        out[kind]=dict(weeks=[len(v)for v in weeks],weeklyHits=[sum(any(leg[0]==main for leg in r[7])for r in v)for v in weeks],
+            days=len({day(r[0])for r in sample}),buys=len(sample),pools=len(counts),main=main,hits=hits,last=day(max(r[0]for r in rows)),cap=None)
+    return dict(start=day(start),end=day(start+27*86400),byKind=out)
+
 def pack(project,directory):
     meta={k:v for k,v in project.items() if k not in ('events','changes')}
     symbol=project['symbol']
-    if symbol in ('ARROWFARM','PACKD'):require(project['chain']=='Robinhood Chain' and project['kind']=='direct','wrong Robinhood chain or attribution')
+    if symbol in ('ARROWFARM','PACKD','HEDGE','ELCAS','OVER','RHSTONK', 'BIT', 'BLACKSHEEP', 'RAINBOWHOOD'):require(project['chain']=='Robinhood Chain' and project['kind']=='direct','wrong Robinhood chain or attribution')
+    if symbol in ('HORIZON','STAX'):require(project['chain']=='Ethereum' and project['kind']=='direct' and {i['kind']for i in project['events']}=={'direct'},'wrong direct protocol network or attribution')
+    if symbol in ('X28','SHOGUN'):
+        kinds={'direct','linked'} if symbol=='X28' else {'direct'}
+        require(project['chain']=='Ethereum' and project['kind']=='direct' and {i['kind']for i in project['events']}==kinds,'wrong X28/SHOGUN network or attribution')
+    if symbol=='TITANX':require(project['chain']=='Ethereum' and project['kind']=='direct' and {i['kind']for i in project['events']}=={'direct','linked'},'wrong TITANX network or attribution')
+    if symbol in FAMILY46:require(project['chain']=='Ethereum' and project['kind']=='direct','wrong BuilDeFi network or attribution')
+    if symbol in FAMILY48:require(project['chain']=='Ethereum' and project['kind']=='direct','wrong BuilDeFi network or attribution')
+    if symbol=='USOCKS':require(project['chain']=='Ethereum' and project['kind']=='direct','wrong USOCKS network or attribution')
+    if symbol=='DNA':require(project['chain']=='Ethereum' and project['kind']=='direct','wrong DNA network or attribution')
+    if symbol=='SHIB':require(project['chain']=='Ethereum' and project['kind']=='linked','wrong SHIB network or attribution')
+    if symbol=='CC':require(project['chain']=='Ethereum' and project['kind']=='direct','wrong CC network or attribution')
+    if symbol=='OLY':require(project['chain']=='Ethereum' and project['kind']=='direct','wrong OLY network or attribution')
+    if symbol=='TORUS':
+        require(project['chain']=='Ethereum' and project['kind']=='direct' and project.get('routes'),'wrong TORUS network or attribution')
+    if symbol in ('INFX','HYDRA'):require(project['chain']=='Ethereum' and project['kind']=='direct','wrong direct burn network')
+    if symbol=='GONE':require(project['chain']=='Monad' and project['kind']=='direct','wrong GONE chain or attribution')
+    if symbol=='FAZE':require(project['chain']=='Arc' and project['kind']=='direct','wrong Arc chain or attribution')
+    if symbol=='PSTR':require(project['chain']=='HyperEVM' and project['kind']=='direct','wrong PSTR network or attribution')
     if symbol=='AVNT':require(project['chain']=='Base' and project['kind']=='direct','wrong AVNT network or attribution')
     if symbol=='FWA':require(project['chain']=='Ethereum' and project['kind']=='direct','wrong FWA network or attribution')
     if symbol=='SWELL':require(project['chain']=='Ethereum' and project['kind']=='linked','wrong SWELL chain or attribution')
@@ -275,10 +426,15 @@ def pack(project,directory):
             legs.append([pools.index(pool),str(l['pos']),str(l['paid']),str(l['amount']),l.get('move'),clean(l.get('before')),clean(l.get('after'))])
             if 'inputs' in pool:
                 legs[-1].append(l['input'])
+            if project.get('routes'):
+                require(l.get('route') in project['routes'],'unknown executed path')
+                if len(legs[-1])==7:legs[-1].append(None)
+                legs[-1].append(l['route'])
         labels[e['kind']]+=1
         url=None if e['url']=='https://etherscan.io/tx/'+e['id']+'#eventlog' else e['url']
         buckets[month(ti)].append([ti,e['id'],int(e['block']),e['kind'],e['label'],e.get('note',''),url,legs])
     meta.update(pools=pools,months=[],counts=dict(labels),changes=sorted(project.get('changes',[]),key=lambda r:r['time']))
+    if project.get('researchPaths'):meta['fourWeek']=observed_windows(buckets)
     if len(labels)>1:
         meta['byKind']={}
         for kind in labels:
@@ -287,6 +443,10 @@ def pack(project,directory):
                                       pools=sorted({l[0] for r in rows for l in r[7]}))
     for key,events in sorted(buckets.items()):
         events.sort(key=lambda e:(e[0],e[2],e[1]))
+        if project.get('receiptFiles'):
+            details={e['id']:e['verifiedFlow']for e in project['events']if month(stamp(e['time']))==key}
+            require(set(details)=={e[1]for e in events},symbol+' transaction paths')
+            meta.setdefault('proofMonths',{})[key]=write_json(directory/symbol/'proofs'/(key+'.json'),details)
         digest=write_json(directory/symbol/(key+'.json'),events)
         meta['months'].append(dict(key=key,first=events[0][0],last=events[-1][0],n=len(events),version=digest))
     print(symbol,len(seen),len(seen_legs),len(pools),dict(labels))
@@ -352,6 +512,46 @@ def build():
     join_v33(ROOT,by)
     from buyback_v34 import join as join_v34
     join_v34(ROOT,by)
+    from buyback_v35 import join as join_v35
+    join_v35(ROOT,by)
+    from buyback_v36 import join as join_v36
+    join_v36(ROOT,by)
+    from buyback_v37 import join as join_v37
+    join_v37(ROOT,by)
+    from buyback_v38 import join as join_v38
+    join_v38(ROOT,by)
+    from buyback_v38b import join as join_v38b
+    join_v38b(ROOT,by)
+    from buyback_v38f import join as join_v38f
+    join_v38f(ROOT,by)
+    from buyback_v38g import join as join_v38g
+    join_v38g(ROOT,by)
+    from buyback_v39 import join as join_v39
+    join_v39(ROOT,by)
+    from buyback_v40 import join as join_v40
+    join_v40(ROOT,by)
+    from buyback_v41 import join as join_v41
+    join_v41(ROOT,by)
+    from buyback_v42 import join as join_v42
+    join_v42(ROOT,by)
+    from buyback_v43 import join as join_v43
+    join_v43(ROOT,by)
+    from buyback_v44 import join as join_v44
+    join_v44(ROOT,by)
+    from buyback_v45 import join as join_v45
+    join_v45(ROOT,by)
+    from buyback_v46 import join as join_v46
+    join_v46(ROOT,by)
+    from buyback_v48 import join as join_v48
+    join_v48(ROOT,by)
+    from buyback_v49 import join as join_v49
+    join_v49(ROOT,by)
+    from buyback_v50 import join as join_v50
+    join_v50(ROOT,by)
+    from buyback_v51 import join as join_v51
+    join_v51(ROOT,by)
+    from buyback_v52 import join as join_v52
+    join_v52(ROOT,by)
     catalog=[pack(by[k],OUT) for k in [*PRIMARY,*sorted(set(by)-set(PRIMARY))]]
     from catalog_amm_gaps import append_missing,refresh_unchanged_daily_proof
     append_missing(catalog)

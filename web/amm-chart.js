@@ -3,7 +3,7 @@ import {DAY,clock,short} from './amm-data.js';
 const margin={left:66,right:18,top:34,bottom:34};
 const tickText=(value,d)=>(Math.abs(value)>=1e4||Math.abs(value)>0&&Math.abs(value)<1e-5?value.toExponential(1):value.toFixed(d))+'%';
 const dim='#94a9bf',gold='#edc66d',mint='#8bdec2',blue='#93beff';
-export function scatter(host,{points,start,end,markers,linked,onSelect,onShift,onMarker}) {
+export function scatter(host,{points,start,end,markers,linked,onSelect,onShift,onMarker,pointText}) {
   const canvas=host.querySelector('canvas'),ctx=canvas.getContext('2d');
   const tip=host.querySelector('.amm-tip'),color=linked?blue:mint;
   let grid=[],flags=[],selected=null,over=null,drag=null,width,height,innerWidth,drawFrame;
@@ -95,9 +95,9 @@ export function scatter(host,{points,start,end,markers,linked,onSelect,onShift,o
     over=item?.i??null;
     if(item){
       const p=points[item.i];
-      tip.textContent=item.item?item.item.label:clock(p.t)+' UTC · '+tickText(p.y,6)+' · '+short(p.row.id);
+      tip.textContent=item.item?item.item.label:pointText?pointText(p):clock(p.t)+' UTC · '+tickText(p.y,6)+' · '+short(p.row.id);
       tip.style.left=Math.max(4,Math.min(item.x+10,width-tip.offsetWidth-5))+'px';
-      tip.style.top=Math.max(3,(item.y??60)-56)+'px';
+      tip.style.top=Math.max(3,(item.y??60)-tip.offsetHeight-8)+'px';
     }
     draw();
   }
@@ -127,7 +127,7 @@ export function scatter(host,{points,start,end,markers,linked,onSelect,onShift,o
     const a=hit(e);
     if(a?.item)onMarker(a.item);
     else if(a){
-      selected=a.i;highlight(a);onSelect(points[selected]);
+      selected=a.i;highlight(a);onSelect(points[selected],true);
     }
   };
   canvas.onkeydown=e=>{
@@ -135,7 +135,7 @@ export function scatter(host,{points,start,end,markers,linked,onSelect,onShift,o
       e.preventDefault();
       const i=selected??0;
       selected=e.key==='Home'?points.length-1:e.key==='End'?0:Math.max(0,Math.min(points.length-1,i+(e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0)));
-      highlight(grid[selected]);onSelect(points[selected]);
+      highlight(grid[selected]);onSelect(points[selected],e.key==='Enter');
     }
   };
   const observer=new ResizeObserver(resize);observer.observe(canvas);resize();

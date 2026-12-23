@@ -77,7 +77,7 @@
   .amm-range{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:4px;width:100%}
   .amm-range input{width:100%;padding:6px 3px}
   .amm-range span:first-child{grid-column:1/-1}
-  .amm-pool,.amm-options .amm-group{width:100%}
+  .amm-pool,.amm-route,.amm-options .amm-group{width:100%}
   .amm-options .amm-group button{flex:1 1 auto}
   .amm-graph .amm-group,.amm-source{margin-left:0}
   .amm-plot canvas{height:214px}
@@ -100,3 +100,10 @@
   main:has(#panel-buybacks:not([hidden])) #range-context{margin:5px 0 0}
   main:has(#panel-buybacks:not([hidden])) .period{display:flex;flex-wrap:wrap}
 }
+#pool-research{margin:0 0 15px;scroll-margin-top:calc(var(--research-controls-height, 140px) + 12px);padding:10px 15px;border:1px solid var(--border);border-radius:8px;background:var(--panel);min-width:0}
+.archive-bar{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;font-size:.84rem;color:var(--gold)}
+#archive-count{font-size:.77rem;color:var(--muted)}
+#archive-selector{margin-left:auto;min-width:0;max-width:min(100%,27rem);padding:6px 10px;font-size:.82rem;text-overflow:ellipsis}
+#archive-title{font-size:1rem;margin:18px 0 10px}
+#archive-panel{min-width:0}
+@media(max-width:620px){#pool-research{padding:10px}.archive-bar{gap:8px}#archive-selector{margin:0;flex:1 1 76%}#archive-count{max-width:100%}}

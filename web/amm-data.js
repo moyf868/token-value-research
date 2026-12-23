@@ -20,11 +20,11 @@ export function monthsFor(p,start,end) {
 }
 export function decode([time,id,block,kind,label,note,url,legs]) {
   return {time,id,block,kind,label,note,url:url||'https://etherscan.io/tx/'+id+'#eventlog',
-    legs:legs.map(([pool,pos,paid,amount,move,before,after,input])=>({pool,pos,paid,amount,move,before,after,...(input?{input}:{})}))};
+    legs:legs.map(([pool,pos,paid,amount,move,before,after,input,route])=>({pool,pos,paid,amount,move,before,after,...(input?{input}:{}),...(route?{route}:{})}))};
 }
 const cache=new Map();
 function month(p,m) {
-  const url=dataRoot+encodeURIComponent(p.symbol)+'/'+m.key+'.json?v='+m.version;
+  const url=m.supplement?'../data/channel-history/'+p.symbol+'-'+m.key+'.json?v='+m.version:dataRoot+encodeURIComponent(p.symbol)+'/'+m.key+'.json?v='+m.version;
   if(!cache.has(url)) {
     const promise=json(url).then(raw=>{
       if(raw.length!==m.n)throw Error('月份与目录笔数不一致');
@@ -44,12 +44,14 @@ export async function loadRange(p,start,end,alive=()=>true) {
   }
   return data.reverse();
 }
-export function summarize(rows,p,kind,filter=-1) {
+export function summarize(rows,p,kind,filter=-1,route='') {
   const trades=[], points=[], counts=new Map(), payments=new Map(),outputs=new Map();
   const add=(map,k,v)=>map.set(k,(map.get(k)||0)+Number(v));
   for(const row of rows) {
     if(row.kind!==kind||!['direct','linked'].includes(kind))continue;
-    const legs=row.legs.filter(l=>filter===-1||filter===l.pool);
+    if(p.routes&&row.legs.some(l=>!Object.hasOwn(p.routes,l.route)))throw Error('成交缺少可核对的资金路径');
+    const legs=row.legs.filter(l=>(filter===-1||filter===l.pool)&&
+      (!route||l.route===route||p.routes?.[l.route]?.purpose===route));
     if(!legs.length)continue;
     trades.push({...row,legs});
     for(const leg of legs) {

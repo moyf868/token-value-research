@@ -27,6 +27,14 @@ FORTUBE = 'https://api.coinmarketcap.com/data-api/v3/cryptocurrency/detail?id=41
 
 # CoinGecko platform names. CMC 4118 is ForTube, absent from active CG markets.
 ASSETS = {
+    'OLY': ('oly-2', 'ethereum', '0x114c7f70be175b1c5a1740eabb8d33bb6dc8b675'),
+    'HYDRA': ('hydra-3', 'ethereum', '0xcc7ed2ab6c3396ddbc4316d2d7c1b59ff9d2091f'),
+    'TORUS': ('torus-2', 'ethereum', '0xb47f575807fc5466285e1277ef8acfbb5c6686e8'),
+    'HEDGE': ('hedgehood', 'robinhood', '0x3f9108a3beca998c14c6dda822a7e8eaeb88e20d'),
+    'FWA': ('fake-world-assets', 'ethereum', '0xa0df17b5ac76ababa36e1450e2cbcd18a620c845'),
+    'EKUBO': ('ekubo-protocol', 'ethereum', '0x04c46e830bb56ce22735d5d8fc9cb90309317d0f'),
+    'AVNT': ('avantis', 'base', '0x696f9436b67233384889472cd7cd58a6fb5df4f1'),
+    'MNDE': ('marinade', 'solana', 'MNDEFzGvMt87ueuHvVU9VcTqsAP5b3fTGPsHuuPA5ey'),
     'SKY': ('sky', 'ethereum', '0x56072c95faa701256059aa122697b133aded9279'),
     'CLANKER': ('tokenbot-2', 'base', '0x1bc0c42215582d5a085795f4badbac3ff36d1bcb'),
     'COW': ('cow-protocol', 'ethereum', '0xdef1ca1fb7fbcdc777520aa7f396b4e015f497ab'),

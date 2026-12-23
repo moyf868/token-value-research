@@ -1,6 +1,6 @@
 {
   "url": "https://api.llama.fi/summary/fees/jupiter?dataType=dailySupplySideRevenue",
-  "retrieved_at": "2026-12-21T20:04:52.729510+00:00",
-  "sha256": "4004b1141364c8c9f7afe92c22f132ba59d337e930266e7752ef99e3a2c1e857",
+  "retrieved_at": "2026-12-22T20:04:12.999318+00:00",
+  "sha256": "200ffef489c6c884ef6a5f97e7da7eaec292ae45538f3532beb6135ab3d1dfdd",
   "status": "fresh"
 }
