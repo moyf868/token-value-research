@@ -1,6 +1,6 @@
 {
   "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=hyperliquid,pump-fun,uniswap,jupiter-exchange-solana,raydium,pancakeswap-token,binancecoin,aave,aster-2",
-  "retrieved_at": "2026-12-22T20:01:33.089626+00:00",
-  "sha256": "67842ef82047da5e171e1f4f90d9c6667a077d39e796004573ef8183bc92cc95",
+  "retrieved_at": "2026-12-23T19:58:56.722261+00:00",
+  "sha256": "521ca8537f07fcac65108388f9864c75019029e43390e74334bf1146f52306fd",
   "status": "fresh"
 }

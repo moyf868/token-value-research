@@ -1,31 +1,31 @@
 {
   "url": "https://bsc-dataseed.bnbchain.org",
-  "retrieved_at": "2026-12-22T20:06:12.077160+00:00",
-  "sha256": "30ef07d49d1336ed36a020b84add3d605efa0644d055b0a3ac07a2335ce140f1",
+  "retrieved_at": "2026-12-23T20:01:43.455920+00:00",
+  "sha256": "19fd68af7aa361e909a4a175d4c21c36689ff87a46053e861848f7d23b27fa39",
   "status": "fresh",
   "request": [
     {
       "jsonrpc": "2.0",
-      "id": "burn-ratio-0x865de94",
+      "id": "burn-ratio-0x868c9e0",
       "method": "eth_call",
       "params": [
         {
           "to": "0x0000000000000000000000000000000000001000",
           "data": "0x5192c82c"
         },
-        "0x865de94"
+        "0x868c9e0"
       ]
     },
     {
       "jsonrpc": "2.0",
-      "id": "ratio-scale-0x865de94",
+      "id": "ratio-scale-0x868c9e0",
       "method": "eth_call",
       "params": [
         {
           "to": "0x0000000000000000000000000000000000001000",
           "data": "0x820dcaa8"
         },
-        "0x865de94"
+        "0x868c9e0"
       ]
     }
   ]

@@ -1,212 +1,212 @@
 {
   "coingecko-markets": {
     "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=hyperliquid,pump-fun,uniswap,jupiter-exchange-solana,raydium,pancakeswap-token,binancecoin,aave,aster-2",
-    "retrieved_at": "2026-12-22T20:01:33.089626+00:00",
-    "sha256": "67842ef82047da5e171e1f4f90d9c6667a077d39e796004573ef8183bc92cc95",
+    "retrieved_at": "2026-12-23T19:58:56.722261+00:00",
+    "sha256": "521ca8537f07fcac65108388f9864c75019029e43390e74334bf1146f52306fd",
     "status": "fresh"
   },
   "llama-hyperliquid-fees": {
     "url": "https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyFees",
-    "retrieved_at": "2026-12-22T20:01:32.979583+00:00",
-    "sha256": "73bd8705cfb41f491059054b402f1dfca91f5d7a45df3f6a980e8fb1a6eac875",
+    "retrieved_at": "2026-12-23T19:58:56.901063+00:00",
+    "sha256": "742f66bf637c900fc92ba0b9dd6779d5e51fa5a3454a8e9c8428288dbf20877f",
     "status": "fresh"
   },
   "llama-hyperliquid-revenue": {
     "url": "https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyRevenue",
-    "retrieved_at": "2026-12-22T20:01:33.089401+00:00",
-    "sha256": "e4a755ed715b9bba192253d888a21471b75af19aaaaafbff8d8b2f9f2550933d",
+    "retrieved_at": "2026-12-23T19:58:57.249717+00:00",
+    "sha256": "625e78a9f86530dd14b69d674bc2bccd576c75237b1383da6f1b110426648adf",
     "status": "fresh"
   },
   "llama-hyperliquid-holders": {
     "url": "https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyHoldersRevenue",
-    "retrieved_at": "2026-12-22T20:01:32.841237+00:00",
-    "sha256": "42477b438287d5910c6daa3595e86cdf9ddd91b364c37793e7b978f7f7412d57",
+    "retrieved_at": "2026-12-23T19:58:56.914286+00:00",
+    "sha256": "72c59bcf289d5d460a1bc7ea1dd9537749de1af2cc0b82629299dce3a6f1c9b8",
     "status": "fresh"
   },
   "price-hyperliquid": {
     "url": "https://api.coingecko.com/api/v3/coins/hyperliquid/market_chart?vs_currency=usd&days=365&interval=daily",
-    "retrieved_at": "2026-12-22T20:01:36.856583+00:00",
-    "sha256": "bb6ccfe19edb68988e3e8c7a2970ec0e63fd01baf5d8fc205d5670eaa7f917f3",
+    "retrieved_at": "2026-12-23T19:59:00.833690+00:00",
+    "sha256": "bd502e7aa8f7cfe6f154c820c2618505adcaf8fe2a4727b2526fac112f69db79",
     "status": "fresh"
   },
   "llama-pump-fees": {
     "url": "https://api.llama.fi/summary/fees/pump?dataType=dailyFees",
-    "retrieved_at": "2026-12-22T20:01:34.679216+00:00",
-    "sha256": "190e3a69a04ddddd1984193630ed677f6f91bd52f1aa55ed91b118c4963e751b",
+    "retrieved_at": "2026-12-23T19:58:58.374033+00:00",
+    "sha256": "6e256a32fb25645f43d6a5efb9e2a2ecc07a7c7cd7f328f99e6b778b5db14ffb",
     "status": "fresh"
   },
   "llama-pump-revenue": {
     "url": "https://api.llama.fi/summary/fees/pump?dataType=dailyRevenue",
-    "retrieved_at": "2026-12-22T20:01:34.739725+00:00",
-    "sha256": "c7ba80f20249660f825e79f027278ae28de351182976112824b3f23d32f24504",
+    "retrieved_at": "2026-12-23T19:58:58.505496+00:00",
+    "sha256": "a6f4cb77c1aa3dd0f21ed7f0024576d66aa2a00d0baa31086595b581da709f90",
     "status": "fresh"
   },
   "llama-pump-holders": {
     "url": "https://api.llama.fi/summary/fees/pump?dataType=dailyHoldersRevenue",
-    "retrieved_at": "2026-12-22T20:01:34.662636+00:00",
-    "sha256": "dac95b6761c265e13a0d0c178778f1244866bff631248931ceb9a35898e918ef",
+    "retrieved_at": "2026-12-23T19:58:58.864218+00:00",
+    "sha256": "e3e3d2587043f1a701394ae17e136cd39482caa67d775bc0cbf3c0f6ebc5e923",
     "status": "fresh"
   },
   "price-pump-fun": {
     "url": "https://api.coingecko.com/api/v3/coins/pump-fun/market_chart?vs_currency=usd&days=365&interval=daily",
-    "retrieved_at": "2026-12-22T20:01:40.856165+00:00",
-    "sha256": "3ae39ce936b8812cff68a0ea919179c97a1c7e611572a0c8ee4f266857790b36",
+    "retrieved_at": "2026-12-23T19:59:05.057181+00:00",
+    "sha256": "3bc39ed80ff7c80023a5aebe05875b5ede8bfe2cd4b7256e7ebbd8c6b545da92",
     "status": "fresh"
   },
   "llama-uniswap-fees": {
     "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyFees",
-    "retrieved_at": "2026-12-22T20:01:37.134658+00:00",
-    "sha256": "f1b841ba42e9952f7e64cefa433ce686e46d302476d86a44e627ad7db0a83485",
+    "retrieved_at": "2026-12-23T19:59:00.824873+00:00",
+    "sha256": "b1926d083b260f2309e4cc4d59da8117725ccffa21fbe1ea60abbacd68f6e8ab",
     "status": "fresh"
   },
   "llama-uniswap-revenue": {
     "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyRevenue",
-    "retrieved_at": "2026-12-22T20:01:37.137941+00:00",
-    "sha256": "6beb6165ceeb1aa0d37ccd9154c6635c7f3e8c7cb9176616fa6e83b6a00224c9",
+    "retrieved_at": "2026-12-23T19:59:01.307957+00:00",
+    "sha256": "532bd104ff306ce0ea58ee964322046376c89770527b36b839516bdffcf5a164",
     "status": "fresh"
   },
   "llama-uniswap-holders": {
     "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyHoldersRevenue",
-    "retrieved_at": "2026-12-22T20:01:38.907929+00:00",
-    "sha256": "ad97de22c86608069d20ce2fde66745247c955e274e8104fd0cc04fb52e44a91",
+    "retrieved_at": "2026-12-23T19:59:03.068205+00:00",
+    "sha256": "eb871d63223f2b23e86743ffb8ccf1fb9b08ec902c21f45643aa8feb3207cee5",
     "status": "fresh"
   },
   "price-uniswap": {
     "url": "https://api.coingecko.com/api/v3/coins/uniswap/market_chart?vs_currency=usd&days=365&interval=daily",
-    "retrieved_at": "2026-12-22T20:01:44.818085+00:00",
-    "sha256": "63cae4ddf129d5722e43005e920029d85d3663edaeed8302596c201300e1542f",
+    "retrieved_at": "2026-12-23T19:59:08.797207+00:00",
+    "sha256": "1b210f76d09a4c80d35fe31dd8aee995d2264038307fc6222730ba0e9957eac6",
     "status": "fresh"
   },
   "llama-jupiter-fees": {
     "url": "https://api.llama.fi/summary/fees/jupiter?dataType=dailyFees",
-    "retrieved_at": "2026-12-22T20:01:38.925365+00:00",
-    "sha256": "1b125f033579c387baa81e7a0b020a6c1e58982bc112a1e70ec8a20b6bf5878d",
+    "retrieved_at": "2026-12-23T19:59:03.096624+00:00",
+    "sha256": "158a12424f8b442bcbfed051fef27ff426697e1dc86d3c22704e33479551a6ad",
     "status": "fresh"
   },
   "llama-jupiter-revenue": {
     "url": "https://api.llama.fi/summary/fees/jupiter?dataType=dailyRevenue",
-    "retrieved_at": "2026-12-22T20:01:41.051697+00:00",
-    "sha256": "797c1ee7b1f427a679d0fabc1d98b97db4c219c79520521b1e531cf3fc0091f0",
+    "retrieved_at": "2026-12-23T19:59:05.240121+00:00",
+    "sha256": "cd03381906535dcf28f8e35e25193ae3fd25f2ccace3273bf617819faa757504",
     "status": "fresh"
   },
   "llama-jupiter-holders": {
     "url": "https://api.llama.fi/summary/fees/jupiter?dataType=dailyHoldersRevenue",
-    "retrieved_at": "2026-12-22T20:01:40.732036+00:00",
-    "sha256": "a202ef5aa5df36aae78219d0ac15d713ffdbef0aac2741025fa58601f7671b96",
+    "retrieved_at": "2026-12-23T19:59:04.921059+00:00",
+    "sha256": "314311bc9dd4355244bb290a131508be005a16b463ad7c021ae8d531ac1c055f",
     "status": "fresh"
   },
   "price-jupiter-exchange-solana": {
     "url": "https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana/market_chart?vs_currency=usd&days=365&interval=daily",
-    "retrieved_at": "2026-12-22T20:01:48.662662+00:00",
-    "sha256": "f381fb3327867fd2d6ac85d17bfd66a45154c864c48352b66e026cd12683705a",
+    "retrieved_at": "2026-12-23T19:59:12.899629+00:00",
+    "sha256": "5360e8c5bf8edb0c139e014f746ddcf5ec98983d8548dfbc666db1c2d04973ee",
     "status": "fresh"
   },
   "llama-raydium-fees": {
     "url": "https://api.llama.fi/summary/fees/raydium?dataType=dailyFees",
-    "retrieved_at": "2026-12-22T20:01:42.377495+00:00",
-    "sha256": "42c526431cf437947ccb38e80fdc35333405f63ec70ebd9ea70466c137283f85",
+    "retrieved_at": "2026-12-23T19:59:06.481200+00:00",
+    "sha256": "6bef8c3d96427bffe6e689ee488923133546288c7d8b7a69fadbfb4c7e35d121",
     "status": "fresh"
   },
   "llama-raydium-revenue": {
     "url": "https://api.llama.fi/summary/fees/raydium?dataType=dailyRevenue",
-    "retrieved_at": "2026-12-22T20:01:42.542702+00:00",
-    "sha256": "436e8d0d44f3679fcf57a94d4519f7d0ff41a5a2763a6109f8936fa795ba5e28",
+    "retrieved_at": "2026-12-23T19:59:06.816634+00:00",
+    "sha256": "9ab469e4def7d0a6a4e72d261b7b2dfdb69553052a136c66be0b255c1619557d",
     "status": "fresh"
   },
   "llama-raydium-holders": {
     "url": "https://api.llama.fi/summary/fees/raydium?dataType=dailyHoldersRevenue",
-    "retrieved_at": "2026-12-22T20:01:44.102745+00:00",
-    "sha256": "4451c24fc9fe4aad08b95c97d175549281b3f5708b4438aec0f7535f77bb4a87",
+    "retrieved_at": "2026-12-23T19:59:08.310813+00:00",
+    "sha256": "01878b9becbac15a3807870d6f0bd05ef3b9e0b5ff585f802e9bbe9f9fdb760b",
     "status": "fresh"
   },
   "price-raydium": {
     "url": "https://api.coingecko.com/api/v3/coins/raydium/market_chart?vs_currency=usd&days=365&interval=daily",
-    "retrieved_at": "2026-12-22T20:03:56.822300+00:00",
-    "sha256": "42a7485fbe3b62037dd7fc85f2aed5b7ab9d9c661efab5c73a27580ee1500290",
+    "retrieved_at": "2026-12-23T19:59:16.879282+00:00",
+    "sha256": "f40f021aaf7f2ca63a039d2edc390e5d78825173289ec4bbff42b5ae71e5b479",
     "status": "fresh"
   },
   "llama-pancakeswap-fees": {
     "url": "https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyFees",
-    "retrieved_at": "2026-12-22T20:01:46.240510+00:00",
-    "sha256": "7b60f92e8d00943614c6adbe95256f11b54fd4921474cff184ad99a99acb925a",
+    "retrieved_at": "2026-12-23T19:59:10.569980+00:00",
+    "sha256": "367f6c83335263aeb8b4c8b268714e1d11dcd5dd02f9762fb3f56cae31b567fa",
     "status": "fresh"
   },
   "llama-pancakeswap-revenue": {
     "url": "https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyRevenue",
-    "retrieved_at": "2026-12-22T20:01:47.374529+00:00",
-    "sha256": "addb1ac0902d05be2a13a68af08eb05d2946f0ab0a57e660b35feb45c1355d91",
+    "retrieved_at": "2026-12-23T19:59:11.224703+00:00",
+    "sha256": "e97570f754a6c84092f861e2a26313c74e4e1cfc942ae25ff64f7ddb887991a5",
     "status": "fresh"
   },
   "llama-pancakeswap-holders": {
     "url": "https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyHoldersRevenue",
-    "retrieved_at": "2026-12-22T20:01:48.566429+00:00",
-    "sha256": "031b309d20a0060853afbc3a75b8dc5e143e4c54a2f5a5c3a02335e35a54660e",
+    "retrieved_at": "2026-12-23T19:59:13.031880+00:00",
+    "sha256": "ccda61b8a83b624ea8ef0439af443020ab71b479bdeea3b245135eee737bf7da",
     "status": "fresh"
   },
   "price-pancakeswap-token": {
     "url": "https://api.coingecko.com/api/v3/coins/pancakeswap-token/market_chart?vs_currency=usd&days=365&interval=daily",
-    "retrieved_at": "2026-12-22T20:04:08.982429+00:00",
-    "sha256": "6c837090af1decae1d42b2778688bb87f27f3a414cebafa1a24ac85d8bb0a5e7",
+    "retrieved_at": "2026-12-23T20:01:24.999510+00:00",
+    "sha256": "51b13862d88490bfd57f88052a26251d09acf7a122b0134c5bb1655ea5b504a2",
     "status": "fresh"
   },
   "price-binancecoin": {
     "url": "https://api.coingecko.com/api/v3/coins/binancecoin/market_chart?vs_currency=usd&days=365&interval=daily",
-    "retrieved_at": "2026-12-22T20:04:04.979681+00:00",
-    "sha256": "eca2c74eea5de8ed3b74bd8e66bb0620b8387b5a055d1a7a8e5b8c061d77c3b0",
+    "retrieved_at": "2026-12-23T20:01:36.779340+00:00",
+    "sha256": "10bbf95b7b16f1bd785c6f856128356721dc22a8ec7c057bb42e88002b717b0a",
     "status": "fresh"
   },
   "llama-aave-fees": {
     "url": "https://api.llama.fi/summary/fees/aave?dataType=dailyFees",
-    "retrieved_at": "2026-12-22T20:01:50.775476+00:00",
-    "sha256": "cea00d0036532c85cefc3acbf0570794ad6304b4a63f8472858b82f5f8b33945",
+    "retrieved_at": "2026-12-23T19:59:15.104602+00:00",
+    "sha256": "b2fb4238afc3e486543a5c1297daa3753cf9319f049422ca7c44f2d147a0b97f",
     "status": "fresh"
   },
   "llama-aave-revenue": {
     "url": "https://api.llama.fi/summary/fees/aave?dataType=dailyRevenue",
-    "retrieved_at": "2026-12-22T20:01:52.760352+00:00",
-    "sha256": "badcf8ff6827932fccbfeaa962ca4c2dbe15a224abfa75dff44dca6248aa8000",
+    "retrieved_at": "2026-12-23T19:59:17.305708+00:00",
+    "sha256": "1b7b630a6b6d89c7b05cf85ddfdd5e8072de14f15ee43feb2c66cd06e382968e",
     "status": "fresh"
   },
   "llama-aave-holders": {
     "url": "https://api.llama.fi/summary/fees/aave?dataType=dailyHoldersRevenue",
-    "retrieved_at": "2026-12-22T20:01:54.853297+00:00",
-    "sha256": "86347128515a406d65f5d38c4282454e69c16bb37952fbde2bd26f32630add74",
+    "retrieved_at": "2026-12-23T19:59:18.906797+00:00",
+    "sha256": "aa2f770cf9b84e7d78db0e283f8627933bcf8122bffe461838caf088710cdcbd",
     "status": "fresh"
   },
   "price-aave": {
     "url": "https://api.coingecko.com/api/v3/coins/aave/market_chart?vs_currency=usd&days=365&interval=daily",
-    "retrieved_at": "2026-12-22T20:03:00.996371+00:00",
-    "sha256": "a2e4b316343444672a2cf1f2d16486ba4072fb660acc71484ffb75b3e8ca172e",
+    "retrieved_at": "2026-12-23T20:01:32.921384+00:00",
+    "sha256": "bd82cf265244397e562ca925a630152e3034cf738ebd510e38265edf78bf5075",
     "status": "fresh"
   },
   "llama-aster-fees": {
     "url": "https://api.llama.fi/summary/fees/aster?dataType=dailyFees",
-    "retrieved_at": "2026-12-22T20:03:02.428686+00:00",
-    "sha256": "5935a32a83f3f654b7a8c5b14f7aa9cd20428e86868c4e6111dc2d1bb2149846",
+    "retrieved_at": "2026-12-23T19:59:20.421980+00:00",
+    "sha256": "3711b83b06fa00c355b1428ffa538dcc1fdae59a808f5a5bd5550efaf0646995",
     "status": "fresh"
   },
   "llama-aster-holders": {
     "url": "https://api.llama.fi/summary/fees/aster?dataType=dailyHoldersRevenue",
-    "retrieved_at": "2026-12-22T20:03:03.594094+00:00",
-    "sha256": "b206347e9f77797be64fd2f99374be86589b44ca5e360739560ee0645c19be01",
+    "retrieved_at": "2026-12-23T19:59:21.823026+00:00",
+    "sha256": "3c2d01ad2693de3d19450bc82c1caa2871533beef663f70fb90cc69793f65cf2",
     "status": "fresh"
   },
   "price-aster-2": {
     "url": "https://api.coingecko.com/api/v3/coins/aster-2/market_chart?vs_currency=usd&days=365&interval=daily",
-    "retrieved_at": "2026-12-22T20:04:00.934318+00:00",
-    "sha256": "06fe0ef184af0bf85bf462bf6207554b52881d92aa1c4f4fb1332c7783478862",
+    "retrieved_at": "2026-12-23T20:00:29.354423+00:00",
+    "sha256": "c81c20b50ded7ab99f345db878621fa2ea23139dee64a18f3c29cb3f28350688",
     "status": "fresh"
   },
   "price-bitcoin": {
     "url": "https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=365&interval=daily",
-    "retrieved_at": "2026-12-22T20:04:12.834097+00:00",
-    "sha256": "579e50636a7d451501b9f9a0ebf8687ee27fc10e4ea0927bdb68d7f199ab27a3",
+    "retrieved_at": "2026-12-23T20:01:28.794454+00:00",
+    "sha256": "6d2eb3c8901fa3c5487461ebc46c87262f2f94a89604d73a2e9e93b16d7e2416",
     "status": "fresh"
   },
   "price-solana": {
     "url": "https://api.coingecko.com/api/v3/coins/solana/market_chart?vs_currency=usd&days=365&interval=daily",
-    "retrieved_at": "2026-12-22T20:05:18.136785+00:00",
-    "sha256": "835ff16abc5d8a1711af930f7b81d7819fffe1ad051b1cfab28679c691ca84de",
+    "retrieved_at": "2026-12-23T20:01:40.720227+00:00",
+    "sha256": "f2d2c5b56750a2cad434fa51313a9b75f1fc0a1fc92546932be01f54cda5246a",
     "status": "fresh"
   },
   "price-supplemental-llama-20200101": {
@@ -462,9 +462,9 @@
     "cache_note": "已完成历史分块复用原始响应；未更新原始抓取时间。"
   },
   "price-supplemental-llama-20261125": {
-    "url": "https://coins.llama.fi/chart/coingecko:hyperliquid,coingecko:pump-fun,coingecko:uniswap,coingecko:jupiter-exchange-solana,coingecko:raydium,coingecko:bitcoin,coingecko:solana?start=1795564800&span=27&period=1d&searchWidth=1h",
-    "retrieved_at": "2026-12-22T20:04:07.549766+00:00",
-    "sha256": "5dc892dfd11bd413efcb49697743dd1122439f71e3bbd8f5a41e8fcd7e12a879",
+    "url": "https://coins.llama.fi/chart/coingecko:hyperliquid,coingecko:pump-fun,coingecko:uniswap,coingecko:jupiter-exchange-solana,coingecko:raydium,coingecko:bitcoin,coingecko:solana?start=1795564800&span=28&period=1d&searchWidth=1h",
+    "retrieved_at": "2026-12-23T20:01:30.798563+00:00",
+    "sha256": "e59997ba6f8142eb7d7acc85e3e79b17c72983b09a692a9a250b6fcbb0b6527c",
     "status": "fresh"
   },
   "price-supplemental-llama-808e97456612-20200101": {
@@ -720,9 +720,9 @@
     "cache_note": "已完成历史分块复用原始响应；未更新原始抓取时间。"
   },
   "price-supplemental-llama-808e97456612-20261125": {
-    "url": "https://coins.llama.fi/chart/coingecko:pancakeswap-token,coingecko:binancecoin,coingecko:aave?start=1795564800&span=27&period=1d&searchWidth=1h",
-    "retrieved_at": "2026-12-22T20:04:08.795701+00:00",
-    "sha256": "f9a1c01b2429b2d6bad497a6ee23a0509d67146ec2017c258b193e0eb8e182ca",
+    "url": "https://coins.llama.fi/chart/coingecko:pancakeswap-token,coingecko:binancecoin,coingecko:aave?start=1795564800&span=28&period=1d&searchWidth=1h",
+    "retrieved_at": "2026-12-23T20:01:32.472480+00:00",
+    "sha256": "4d2004b1e83bcbde78cfb88d89b5f0ac805b59de25d40dbea91ac0f9d3abe85f",
     "status": "fresh"
   },
   "price-supplemental-llama-f4f2fe241ceb-20250917": {
@@ -768,15 +768,15 @@
     "cache_note": "已完成历史分块复用原始响应；未更新原始抓取时间。"
   },
   "price-supplemental-llama-f4f2fe241ceb-20261111": {
-    "url": "https://coins.llama.fi/chart/coingecko:aster-2?start=1794355200&span=41&period=1d&searchWidth=1h",
-    "retrieved_at": "2026-12-22T20:04:10.052180+00:00",
-    "sha256": "f4e0ebf308df72a173633fa557d4170fbd9b0d1f1625e6987b9115706477be2c",
+    "url": "https://coins.llama.fi/chart/coingecko:aster-2?start=1794355200&span=42&period=1d&searchWidth=1h",
+    "retrieved_at": "2026-12-23T20:01:33.799542+00:00",
+    "sha256": "25e1ed5404340303d5f4270c44a9e942201ce6e338e4aefa85139400fc1f3c64",
     "status": "fresh"
   },
   "rpc-pump-mint": {
     "url": "https://api.mainnet-beta.solana.com",
-    "retrieved_at": "2026-12-22T20:04:10.150938+00:00",
-    "sha256": "70f17730e03668c67c941f7fad58355d28bff2461d33a043853984b1fdf068ed",
+    "retrieved_at": "2026-12-23T20:01:34.006958+00:00",
+    "sha256": "10ffd6cc4f6f15883281e064a867534d98e9ee2cb0eed7d4e3b988495070a2e5",
     "status": "fresh",
     "request": {
       "jsonrpc": "2.0",
@@ -793,8 +793,8 @@
   },
   "rpc-ray-mint": {
     "url": "https://api.mainnet-beta.solana.com",
-    "retrieved_at": "2026-12-22T20:04:11.096215+00:00",
-    "sha256": "a26f204ad0217d147e13890bf0e570e375575fbfca13d0eae0b4ad0a2b35368b",
+    "retrieved_at": "2026-12-23T20:01:35.095607+00:00",
+    "sha256": "67154f4413a8c73beaa71efc382f02a1fe86771f229c5cc4150be50ebc3227df",
     "status": "fresh",
     "request": {
       "jsonrpc": "2.0",
@@ -811,88 +811,88 @@
   },
   "llama-supplemental-jup-protocol": {
     "url": "https://api.llama.fi/summary/fees/jupiter?dataType=dailyProtocolRevenue",
-    "retrieved_at": "2026-12-22T20:04:12.123733+00:00",
-    "sha256": "23ed7b749d84ee493cc6c324d4f7b1f4da6ac34ee2a5543759fbc9b2150fc8c0",
-    "response_path": "../data/responses/23ed7b749d84ee493cc6c324d4f7b1f4da6ac34ee2a5543759fbc9b2150fc8c0.json",
+    "retrieved_at": "2026-12-23T20:01:36.439194+00:00",
+    "sha256": "9086a4cf57c9f40963d83184d70f42c9100f798e431b2e19a82821a5670e253f",
+    "response_path": "../data/responses/9086a4cf57c9f40963d83184d70f42c9100f798e431b2e19a82821a5670e253f.json",
     "ticker": "JUP",
     "kind": "protocol",
     "status": "fresh",
-    "stored_sha256": "23ed7b749d84ee493cc6c324d4f7b1f4da6ac34ee2a5543759fbc9b2150fc8c0",
-    "fetched_at": "2026-12-22T20:04:12.123733+00:00"
+    "stored_sha256": "9086a4cf57c9f40963d83184d70f42c9100f798e431b2e19a82821a5670e253f",
+    "fetched_at": "2026-12-23T20:01:36.439194+00:00"
   },
   "llama-supplemental-jup-supply": {
     "url": "https://api.llama.fi/summary/fees/jupiter?dataType=dailySupplySideRevenue",
-    "retrieved_at": "2026-12-22T20:04:12.999318+00:00",
-    "sha256": "200ffef489c6c884ef6a5f97e7da7eaec292ae45538f3532beb6135ab3d1dfdd",
-    "response_path": "../data/responses/200ffef489c6c884ef6a5f97e7da7eaec292ae45538f3532beb6135ab3d1dfdd.json",
+    "retrieved_at": "2026-12-23T20:01:36.979904+00:00",
+    "sha256": "562b68207cdfda323fc44718f5b212cd3c09b9c2b0f05ccbef62fa464186b628",
+    "response_path": "../data/responses/562b68207cdfda323fc44718f5b212cd3c09b9c2b0f05ccbef62fa464186b628.json",
     "ticker": "JUP",
     "kind": "supply",
     "status": "fresh",
-    "stored_sha256": "200ffef489c6c884ef6a5f97e7da7eaec292ae45538f3532beb6135ab3d1dfdd",
-    "fetched_at": "2026-12-22T20:04:12.999318+00:00"
+    "stored_sha256": "562b68207cdfda323fc44718f5b212cd3c09b9c2b0f05ccbef62fa464186b628",
+    "fetched_at": "2026-12-23T20:01:36.979904+00:00"
   },
   "llama-supplemental-ray-protocol": {
     "url": "https://api.llama.fi/summary/fees/raydium?dataType=dailyProtocolRevenue",
-    "retrieved_at": "2026-12-22T20:04:13.824173+00:00",
-    "sha256": "63bded58e82780055f9476d32d0d10ba113f7f758a084d4530dd64c62162535a",
-    "response_path": "../data/responses/63bded58e82780055f9476d32d0d10ba113f7f758a084d4530dd64c62162535a.json",
+    "retrieved_at": "2026-12-23T20:01:38.010115+00:00",
+    "sha256": "86b311236e4fd361a119ca4d2bbf7d9ab6391de421ebcbba3e88115afded68d0",
+    "response_path": "../data/responses/86b311236e4fd361a119ca4d2bbf7d9ab6391de421ebcbba3e88115afded68d0.json",
     "ticker": "RAY",
     "kind": "protocol",
     "status": "fresh",
-    "stored_sha256": "63bded58e82780055f9476d32d0d10ba113f7f758a084d4530dd64c62162535a",
-    "fetched_at": "2026-12-22T20:04:13.824173+00:00"
+    "stored_sha256": "86b311236e4fd361a119ca4d2bbf7d9ab6391de421ebcbba3e88115afded68d0",
+    "fetched_at": "2026-12-23T20:01:38.010115+00:00"
   },
   "llama-supplemental-ray-supply": {
     "url": "https://api.llama.fi/summary/fees/raydium?dataType=dailySupplySideRevenue",
-    "retrieved_at": "2026-12-22T20:04:14.392029+00:00",
-    "sha256": "445aed82399dfabd9d8bde5ba51b779ad59a47d7468d1a9fe3c91ea545556aae",
-    "response_path": "../data/responses/445aed82399dfabd9d8bde5ba51b779ad59a47d7468d1a9fe3c91ea545556aae.json",
+    "retrieved_at": "2026-12-23T20:01:40.361752+00:00",
+    "sha256": "3c1a0f3d6e1616fb3a622a80088512465c2dd12c6a2e0191f60114f439633ca8",
+    "response_path": "../data/responses/3c1a0f3d6e1616fb3a622a80088512465c2dd12c6a2e0191f60114f439633ca8.json",
     "ticker": "RAY",
     "kind": "supply",
     "status": "fresh",
-    "stored_sha256": "445aed82399dfabd9d8bde5ba51b779ad59a47d7468d1a9fe3c91ea545556aae",
-    "fetched_at": "2026-12-22T20:04:14.392029+00:00"
+    "stored_sha256": "3c1a0f3d6e1616fb3a622a80088512465c2dd12c6a2e0191f60114f439633ca8",
+    "fetched_at": "2026-12-23T20:01:40.361752+00:00"
   },
   "bnb-quarter-burns": {
     "url": "https://www.bnbburn.info/api/getQuarterBurns",
-    "retrieved_at": "2026-12-22T20:04:14.671666+00:00",
-    "sha256": "360de05bbab10c391fc73ea83a4ba1507c98f233403760bfb6cf42194653236d",
+    "retrieved_at": "2026-12-23T20:01:38.639936+00:00",
+    "sha256": "2ac8d10af3037cf80cfdcc6b0774fb2646eec4e4fb18d66fe06b3ad4fc496998",
     "status": "fresh"
   },
   "bnb-supply": {
     "url": "https://www.bnbburn.info/api/getBnbSupply",
-    "retrieved_at": "2026-12-22T20:04:15.118620+00:00",
-    "sha256": "d3504474ef7b0ce9de1d154a8e6c730f8d98c9b5f82120f6bb372e0b1550d684",
+    "retrieved_at": "2026-12-23T20:01:39.466174+00:00",
+    "sha256": "e400ec86fc57dfb018d2d57fb6d83d3d08a3c663c7f574e1b4a7734fb3592f3b",
     "status": "fresh"
   },
   "bnb-realtime-burn-info": {
     "url": "https://www.bnbburn.info/api/getRealTimeBurnInfo",
-    "retrieved_at": "2026-12-22T20:04:15.834880+00:00",
-    "sha256": "2a2c66df772b01b70df271f8e291d0e56d66b8a0a8df113897b51347c41faf73",
+    "retrieved_at": "2026-12-23T20:01:40.136781+00:00",
+    "sha256": "bc1de4f808e2d179351f6249dd2a1de353f2800278c1d8a3c2d304be61f4cf82",
     "status": "fresh"
   },
   "bnb-burn-breakdown": {
     "url": "https://www.bnbburn.info/api/getBurnBreakdown",
-    "retrieved_at": "2026-12-22T20:04:16.137710+00:00",
-    "sha256": "cf8a676833de1795acbfc3104ac0ea77601124db2de114cde93ebd51a2bec27b",
+    "retrieved_at": "2026-12-23T20:01:40.671328+00:00",
+    "sha256": "65db1dc1eec978b1ab1aa05252ff40ea4491bfd2157854ce994f7840a54396d4",
     "status": "fresh"
   },
   "bnb-bsc-fees": {
     "url": "https://api.llama.fi/summary/fees/bsc?dataType=dailyFees",
-    "retrieved_at": "2026-12-22T20:04:16.579543+00:00",
-    "sha256": "8a6d66490346d5c4477939ecab167eb73b90d93dfa0f08df3307266faaa73d76",
+    "retrieved_at": "2026-12-23T20:01:41.870844+00:00",
+    "sha256": "34f5691e17bbae204bec32eeb9f2d48d38d5157b3fb7d69649d80d223c31776d",
     "status": "fresh"
   },
   "bnb-bsc-chain-revenue-estimate": {
     "url": "https://api.llama.fi/summary/fees/bsc?dataType=dailyRevenue",
-    "retrieved_at": "2026-12-22T20:04:17.265923+00:00",
-    "sha256": "ece41f228bc7f8dc38d40a4f3cff9404560da965db30a238b2abf26487e30087",
+    "retrieved_at": "2026-12-23T20:01:42.098772+00:00",
+    "sha256": "75cb7eaeaf8b6df80f004da9b08d5de90bbe4400714ea97d86294a5537647577",
     "status": "fresh"
   },
   "bnb-current-block": {
     "url": "https://bsc-dataseed.bnbchain.org",
-    "retrieved_at": "2026-12-22T20:06:10.854337+00:00",
-    "sha256": "ac5c9609b54ff526486b75fd7d0a2f2762163d955ce3b30cbf1897b97f94b714",
+    "retrieved_at": "2026-12-23T20:01:41.901440+00:00",
+    "sha256": "00b5f60a30cbe4273530c67ae56edce2d2e9cad724021af03f134f4f9d7db401",
     "status": "fresh",
     "request": [
       {
@@ -1226,32 +1226,32 @@
   },
   "bnb-validator-parameters": {
     "url": "https://bsc-dataseed.bnbchain.org",
-    "retrieved_at": "2026-12-22T20:06:12.077160+00:00",
-    "sha256": "30ef07d49d1336ed36a020b84add3d605efa0644d055b0a3ac07a2335ce140f1",
+    "retrieved_at": "2026-12-23T20:01:43.455920+00:00",
+    "sha256": "19fd68af7aa361e909a4a175d4c21c36689ff87a46053e861848f7d23b27fa39",
     "status": "fresh",
     "request": [
       {
         "jsonrpc": "2.0",
-        "id": "burn-ratio-0x865de94",
+        "id": "burn-ratio-0x868c9e0",
         "method": "eth_call",
         "params": [
           {
             "to": "0x0000000000000000000000000000000000001000",
             "data": "0x5192c82c"
           },
-          "0x865de94"
+          "0x868c9e0"
         ]
       },
       {
         "jsonrpc": "2.0",
-        "id": "ratio-scale-0x865de94",
+        "id": "ratio-scale-0x868c9e0",
         "method": "eth_call",
         "params": [
           {
             "to": "0x0000000000000000000000000000000000001000",
             "data": "0x820dcaa8"
           },
-          "0x865de94"
+          "0x868c9e0"
         ]
       }
     ]
@@ -1577,8 +1577,8 @@
   },
   "rpc-aster-block": {
     "url": "https://bsc-dataseed.bnbchain.org",
-    "retrieved_at": "2026-12-22T20:05:23.771535+00:00",
-    "sha256": "abb3bb8e0eadcec8c745def16b13bb99254fb1ded3474dcb66fe123e77163a54",
+    "retrieved_at": "2026-12-23T20:01:44.808073+00:00",
+    "sha256": "54380e8f507da0626bda445a63470f61782a8fc03c75ce76f86823401481a3d6",
     "status": "fresh",
     "request": [
       {
@@ -1600,8 +1600,8 @@
   },
   "rpc-aster-supply": {
     "url": "https://bsc-dataseed.bnbchain.org",
-    "retrieved_at": "2026-12-22T20:05:25.059978+00:00",
-    "sha256": "026ec1123e5d4b743790eb6a8264129dc504c4ec357f70848617ea5a6ff88f88",
+    "retrieved_at": "2026-12-23T20:01:46.101927+00:00",
+    "sha256": "8c7c83202892a2539aac7d38a56134f24b562d23604d7c5752cdc6ead24f0c55",
     "status": "fresh",
     "request": [
       {
@@ -1615,7 +1615,7 @@
         "id": "supply-block",
         "method": "eth_getBlockByNumber",
         "params": [
-          "0x865de2b",
+          "0x868c9e7",
           false
         ]
       },
@@ -1625,7 +1625,7 @@
         "method": "eth_getCode",
         "params": [
           "0x000ae314e2a2172a039b26378814c252734f556a",
-          "0x865de2b"
+          "0x868c9e7"
         ]
       },
       {
@@ -1637,7 +1637,7 @@
             "to": "0x000ae314e2a2172a039b26378814c252734f556a",
             "data": "0x18160ddd"
           },
-          "0x865de2b"
+          "0x868c9e7"
         ]
       },
       {
@@ -1649,7 +1649,7 @@
             "to": "0x000ae314e2a2172a039b26378814c252734f556a",
             "data": "0x313ce567"
           },
-          "0x865de2b"
+          "0x868c9e7"
         ]
       },
       {
@@ -1661,7 +1661,7 @@
             "to": "0x000ae314e2a2172a039b26378814c252734f556a",
             "data": "0x70a08231000000000000000000000000000000000000000000000000000000000000dead"
           },
-          "0x865de2b"
+          "0x868c9e7"
         ]
       },
       {
@@ -1673,7 +1673,7 @@
             "to": "0x000ae314e2a2172a039b26378814c252734f556a",
             "data": "0x70a0823100000000000000000000000059d851621827dc1dd9e74d13b36d6de1abc03b19"
           },
-          "0x865de2b"
+          "0x868c9e7"
         ]
       }
     ]
@@ -1831,10 +1831,10 @@
       }
     ]
   },
-  "aster-fills-1797811200000-1797897599999": {
+  "aster-fills-1797897600000-1797983999999": {
     "url": "https://tapi.asterdex.com/info",
-    "retrieved_at": "2026-12-22T20:05:27.722492+00:00",
-    "sha256": "0b4a95503fa4975f9286660e875090509a9057120ddecf060f24d79c0c9f4bb0",
+    "retrieved_at": "2026-12-23T20:01:48.807338+00:00",
+    "sha256": "4914af1990cf3e4c45c36f6cc2aaf48249795b49e8f83db7ed57c9e79e022217",
     "status": "fresh",
     "request": {
       "id": 1,
@@ -1843,16 +1843,16 @@
       "params": [
         "0xa0edBaBcb48034e368de286b49F9603C7AfA1b60",
         "ASTERUSDT",
-        1797811200000,
-        1797897599999,
+        1797897600000,
+        1797983999999,
         "latest"
       ]
     }
   },
-  "aster-fills-1797811200000-1797854399999": {
+  "aster-fills-1797897600000-1797940799999": {
     "url": "https://tapi.asterdex.com/info",
-    "retrieved_at": "2026-12-22T20:05:29.723928+00:00",
-    "sha256": "5b15981280c4f69d62c85f21c8415d283e8f88534c95d1585dc0bb4b534d345f",
+    "retrieved_at": "2026-12-23T20:01:51.099499+00:00",
+    "sha256": "b04eba460067da896bd4062bc7a2c56d65188d6a548bad6d541f37a37c433433",
     "status": "fresh",
     "request": {
       "id": 1,
@@ -1861,16 +1861,16 @@
       "params": [
         "0xa0edBaBcb48034e368de286b49F9603C7AfA1b60",
         "ASTERUSDT",
-        1797811200000,
-        1797854399999,
+        1797897600000,
+        1797940799999,
         "latest"
       ]
     }
   },
-  "aster-fills-1797854400000-1797897599999": {
+  "aster-fills-1797940800000-1797983999999": {
     "url": "https://tapi.asterdex.com/info",
-    "retrieved_at": "2026-12-22T20:05:31.723062+00:00",
-    "sha256": "5c2bff0e98655914b7916d6450b34fd6682c724e87cdc7c5890aac1d0569b891",
+    "retrieved_at": "2026-12-23T20:01:53.100115+00:00",
+    "sha256": "3c64b0d009ee2c0a2643f63e5d6689f06843db172069362d91692a91c4a77805",
     "status": "fresh",
     "request": {
       "id": 1,
@@ -1879,8 +1879,8 @@
       "params": [
         "0xa0edBaBcb48034e368de286b49F9603C7AfA1b60",
         "ASTERUSDT",
-        1797854400000,
-        1797897599999,
+        1797940800000,
+        1797983999999,
         "latest"
       ]
     }

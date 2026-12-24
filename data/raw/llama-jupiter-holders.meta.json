@@ -1,6 +1,6 @@
 {
   "url": "https://api.llama.fi/summary/fees/jupiter?dataType=dailyHoldersRevenue",
-  "retrieved_at": "2026-12-22T20:01:40.732036+00:00",
-  "sha256": "a202ef5aa5df36aae78219d0ac15d713ffdbef0aac2741025fa58601f7671b96",
+  "retrieved_at": "2026-12-23T19:59:04.921059+00:00",
+  "sha256": "314311bc9dd4355244bb290a131508be005a16b463ad7c021ae8d531ac1c055f",
   "status": "fresh"
 }
