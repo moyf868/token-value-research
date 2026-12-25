@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "complete": true,
-  "spent_usdt": "110474.6112108000000",
-  "bought_aster": "280677.54000000",
-  "buy_fill_count": 1284,
+  "spent_usdt": "151886.1392750000000",
+  "bought_aster": "378679.45000000",
+  "buy_fill_count": 1571,
   "sources": [
     {
-      "source_key": "aster-fills-1797897600000-1797983999999",
+      "source_key": "aster-fills-1797984000000-1798070399999",
       "url": "https://tapi.asterdex.com/info",
-      "retrieved_at": "2026-12-23T20:01:48.807338+00:00",
-      "sha256": "4914af1990cf3e4c45c36f6cc2aaf48249795b49e8f83db7ed57c9e79e022217",
+      "retrieved_at": "2026-12-24T20:02:32.563872+00:00",
+      "sha256": "ffd272e1f67f873e6dc9810d88187e312d99863a1c7fdb5eb4bb71b31035d4a6",
       "status": "fresh",
       "request": {
         "id": 1,
@@ -18,19 +18,19 @@
         "params": [
           "0xa0edBaBcb48034e368de286b49F9603C7AfA1b60",
           "ASTERUSDT",
-          1797897600000,
-          1797983999999,
+          1797984000000,
+          1798070399999,
           "latest"
         ]
       },
-      "response_path": "../data/responses/4914af1990cf3e4c45c36f6cc2aaf48249795b49e8f83db7ed57c9e79e022217.json",
-      "stored_sha256": "4914af1990cf3e4c45c36f6cc2aaf48249795b49e8f83db7ed57c9e79e022217"
+      "response_path": "../data/responses/ffd272e1f67f873e6dc9810d88187e312d99863a1c7fdb5eb4bb71b31035d4a6.json",
+      "stored_sha256": "ffd272e1f67f873e6dc9810d88187e312d99863a1c7fdb5eb4bb71b31035d4a6"
     },
     {
-      "source_key": "aster-fills-1797897600000-1797940799999",
+      "source_key": "aster-fills-1797984000000-1798027199999",
       "url": "https://tapi.asterdex.com/info",
-      "retrieved_at": "2026-12-23T20:01:51.099499+00:00",
-      "sha256": "b04eba460067da896bd4062bc7a2c56d65188d6a548bad6d541f37a37c433433",
+      "retrieved_at": "2026-12-24T20:02:34.440356+00:00",
+      "sha256": "00410bd6c637d61bad6e55727108b60f140a09b1197618ea0c12768598a2d6bc",
       "status": "fresh",
       "request": {
         "id": 1,
@@ -39,19 +39,19 @@
         "params": [
           "0xa0edBaBcb48034e368de286b49F9603C7AfA1b60",
           "ASTERUSDT",
-          1797897600000,
-          1797940799999,
+          1797984000000,
+          1798027199999,
           "latest"
         ]
       },
-      "response_path": "../data/responses/b04eba460067da896bd4062bc7a2c56d65188d6a548bad6d541f37a37c433433.json",
-      "stored_sha256": "b04eba460067da896bd4062bc7a2c56d65188d6a548bad6d541f37a37c433433"
+      "response_path": "../data/responses/00410bd6c637d61bad6e55727108b60f140a09b1197618ea0c12768598a2d6bc.json",
+      "stored_sha256": "00410bd6c637d61bad6e55727108b60f140a09b1197618ea0c12768598a2d6bc"
     },
     {
-      "source_key": "aster-fills-1797940800000-1797983999999",
+      "source_key": "aster-fills-1798027200000-1798070399999",
       "url": "https://tapi.asterdex.com/info",
-      "retrieved_at": "2026-12-23T20:01:53.100115+00:00",
-      "sha256": "3c64b0d009ee2c0a2643f63e5d6689f06843db172069362d91692a91c4a77805",
+      "retrieved_at": "2026-12-24T20:02:36.652773+00:00",
+      "sha256": "35d93402dac19e52d3661a4c997d064195f577ab8f8f57824cbb46e8481e59fb",
       "status": "fresh",
       "request": {
         "id": 1,
@@ -60,20 +60,20 @@
         "params": [
           "0xa0edBaBcb48034e368de286b49F9603C7AfA1b60",
           "ASTERUSDT",
-          1797940800000,
-          1797983999999,
+          1798027200000,
+          1798070399999,
           "latest"
         ]
       },
-      "response_path": "../data/responses/3c64b0d009ee2c0a2643f63e5d6689f06843db172069362d91692a91c4a77805.json",
-      "stored_sha256": "3c64b0d009ee2c0a2643f63e5d6689f06843db172069362d91692a91c4a77805"
+      "response_path": "../data/responses/35d93402dac19e52d3661a4c997d064195f577ab8f8f57824cbb46e8481e59fb.json",
+      "stored_sha256": "35d93402dac19e52d3661a4c997d064195f577ab8f8f57824cbb46e8481e59fb"
     }
   ],
   "failures": [],
   "evidence": "official_public_trade_index",
   "note": "仅计BUY ASTERUSDT的qty×price成交名义USDT；无佣金和交易哈希，不是独立receipt证明。",
-  "provider_holder_usd": 110574.0,
-  "difference_from_provider": -99.3887892,
+  "provider_holder_usd": 151774.0,
+  "difference_from_provider": 112.139275,
   "reconciliation": "difference_observed",
   "reconciliation_note": "保留两个来源的各自抓取时点及金额差异；不以官方USDT成交审核覆盖上游美元序列，也不假设已经逐笔对平。"
 }
