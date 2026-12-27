@@ -1,6 +1,6 @@
 {
   "url": "https://api.coingecko.com/api/v3/coins/raydium/market_chart?vs_currency=usd&days=365&interval=daily",
-  "retrieved_at": "2026-12-24T20:00:10.899649+00:00",
-  "sha256": "ef9fb0a6c81a2de26c4746bf74aec4f016f8e23ddd3d627a57e07f528f2d88ca",
+  "retrieved_at": "2026-12-26T20:00:37.550778+00:00",
+  "sha256": "b1d1bdd82fb03aee856076b27297764f1fa0b8f2007ca19003f1df172163d11d",
   "status": "fresh"
 }

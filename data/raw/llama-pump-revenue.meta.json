@@ -1,6 +1,6 @@
 {
   "url": "https://api.llama.fi/summary/fees/pump?dataType=dailyRevenue",
-  "retrieved_at": "2026-12-24T19:59:48.101602+00:00",
-  "sha256": "eb84be9135104c400f0da4996456ae0c112dde5d8097ab35b025d40a016682e7",
+  "retrieved_at": "2026-12-26T19:58:15.254644+00:00",
+  "sha256": "80d80a85f147307a81ca32b73dd52a24068d34bb9fbdef59ff2b40e948cbcfc5",
   "status": "fresh"
 }

@@ -1,6 +1,6 @@
 {
   "url": "https://api.coingecko.com/api/v3/coins/jupiter-exchange-solana/market_chart?vs_currency=usd&days=365&interval=daily",
-  "retrieved_at": "2026-12-24T20:00:02.324488+00:00",
-  "sha256": "2ef3543971f4156bad444f8d73547bbe2b4c1de84f288e73d16871ee9ca3213b",
+  "retrieved_at": "2026-12-26T19:58:29.150171+00:00",
+  "sha256": "15353dfbb9c77f80e9a582e53d3b28c97fd8e95ee475cbbede759073380b82b5",
   "status": "fresh"
 }

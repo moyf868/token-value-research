@@ -1,6 +1,6 @@
 {
   "url": "https://api.coingecko.com/api/v3/coins/uniswap/market_chart?vs_currency=usd&days=365&interval=daily",
-  "retrieved_at": "2026-12-24T19:59:58.316596+00:00",
-  "sha256": "96e03b11b512a697449444e53902f8e2d54106d29af1bb198b40b133ce329840",
+  "retrieved_at": "2026-12-26T19:58:25.191328+00:00",
+  "sha256": "118e42208bbf478f3a6f6c0f319c5a1b2ee91d998ea0806219601168d3c7b326",
   "status": "fresh"
 }

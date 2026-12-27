@@ -1,6 +1,6 @@
 {
   "url": "https://api.llama.fi/summary/fees/raydium?dataType=dailyRevenue",
-  "retrieved_at": "2026-12-24T19:59:56.756644+00:00",
-  "sha256": "9e39d1a60f736f0accbe9c48c6f684299cf499c3a34195dd29bb0d66be5fe7e1",
+  "retrieved_at": "2026-12-26T19:58:25.482571+00:00",
+  "sha256": "f1ce1b536ca1a5b81a1cea443c71e50e99ad8b1e63a0e487c227cceacfc4df94",
   "status": "fresh"
 }
