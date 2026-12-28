@@ -1,6 +1,6 @@
 {
   "url": "https://api.llama.fi/summary/fees/hyperliquid?dataType=dailyRevenue",
-  "retrieved_at": "2026-12-26T19:58:13.382857+00:00",
-  "sha256": "cd8def0ece7cd323bdbd1e27e24365900108740046fe25c42970584d01690c7f",
+  "retrieved_at": "2026-12-27T19:56:02.028090+00:00",
+  "sha256": "d33b57421382babed59bfb11fb782d69cbf7326b288ce223278ba6ea8f9ac6a9",
   "status": "fresh"
 }
