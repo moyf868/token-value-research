@@ -1,15 +1,15 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "complete": true,
-  "spent_usdt": "125272.4498425000000",
-  "bought_aster": "312937.62000000",
-  "buy_fill_count": 1328,
+  "spent_usdt": "81906.8896536000000",
+  "bought_aster": "205844.22000000",
+  "buy_fill_count": 884,
   "sources": [
     {
-      "source_key": "aster-fills-1798243200000-1798329599999",
+      "source_key": "aster-fills-1798329600000-1798415999999",
       "url": "https://tapi.asterdex.com/info",
-      "retrieved_at": "2026-12-27T19:59:53.204698+00:00",
-      "sha256": "3f037f901e46f7d8131be5e3ded11d30378384fdd53a9de2b45d25bea02fc465",
+      "retrieved_at": "2026-12-28T20:07:15.755073+00:00",
+      "sha256": "5911458835b7fa476ee92eb371ece2ab47a48167552e6ae136f9c3eabd7add6b",
       "status": "fresh",
       "request": {
         "id": 1,
@@ -18,62 +18,20 @@
         "params": [
           "0xa0edBaBcb48034e368de286b49F9603C7AfA1b60",
           "ASTERUSDT",
-          1798243200000,
-          1798329599999,
+          1798329600000,
+          1798415999999,
           "latest"
         ]
       },
-      "response_path": "../data/responses/3f037f901e46f7d8131be5e3ded11d30378384fdd53a9de2b45d25bea02fc465.json",
-      "stored_sha256": "3f037f901e46f7d8131be5e3ded11d30378384fdd53a9de2b45d25bea02fc465"
-    },
-    {
-      "source_key": "aster-fills-1798243200000-1798286399999",
-      "url": "https://tapi.asterdex.com/info",
-      "retrieved_at": "2026-12-27T19:59:55.206414+00:00",
-      "sha256": "4799fc14134cd9d2ef890714be69acda02ab31ad12852501c7d453afa583ac9c",
-      "status": "fresh",
-      "request": {
-        "id": 1,
-        "jsonrpc": "2.0",
-        "method": "aster_spotUserFills",
-        "params": [
-          "0xa0edBaBcb48034e368de286b49F9603C7AfA1b60",
-          "ASTERUSDT",
-          1798243200000,
-          1798286399999,
-          "latest"
-        ]
-      },
-      "response_path": "../data/responses/4799fc14134cd9d2ef890714be69acda02ab31ad12852501c7d453afa583ac9c.json",
-      "stored_sha256": "4799fc14134cd9d2ef890714be69acda02ab31ad12852501c7d453afa583ac9c"
-    },
-    {
-      "source_key": "aster-fills-1798286400000-1798329599999",
-      "url": "https://tapi.asterdex.com/info",
-      "retrieved_at": "2026-12-27T19:59:58.135770+00:00",
-      "sha256": "d22c18f97c89cc6d533bf4489d6a0c44c6caadd8ca8e302c0ab396d93adf2e31",
-      "status": "fresh",
-      "request": {
-        "id": 1,
-        "jsonrpc": "2.0",
-        "method": "aster_spotUserFills",
-        "params": [
-          "0xa0edBaBcb48034e368de286b49F9603C7AfA1b60",
-          "ASTERUSDT",
-          1798286400000,
-          1798329599999,
-          "latest"
-        ]
-      },
-      "response_path": "../data/responses/d22c18f97c89cc6d533bf4489d6a0c44c6caadd8ca8e302c0ab396d93adf2e31.json",
-      "stored_sha256": "d22c18f97c89cc6d533bf4489d6a0c44c6caadd8ca8e302c0ab396d93adf2e31"
+      "response_path": "../data/responses/5911458835b7fa476ee92eb371ece2ab47a48167552e6ae136f9c3eabd7add6b.json",
+      "stored_sha256": "5911458835b7fa476ee92eb371ece2ab47a48167552e6ae136f9c3eabd7add6b"
     }
   ],
   "failures": [],
   "evidence": "official_public_trade_index",
   "note": "仅计BUY ASTERUSDT的qty×price成交名义USDT；无佣金和交易哈希，不是独立receipt证明。",
-  "provider_holder_usd": 125370.0,
-  "difference_from_provider": -97.5501575,
-  "reconciliation": "difference_observed",
+  "provider_holder_usd": 81907.0,
+  "difference_from_provider": -0.1103464,
+  "reconciliation": "within_rounding",
   "reconciliation_note": "保留两个来源的各自抓取时点及金额差异；不以官方USDT成交审核覆盖上游美元序列，也不假设已经逐笔对平。"
 }

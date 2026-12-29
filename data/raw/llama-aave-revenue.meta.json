@@ -1,6 +1,6 @@
 {
   "url": "https://api.llama.fi/summary/fees/aave?dataType=dailyRevenue",
-  "retrieved_at": "2026-12-27T19:56:24.529884+00:00",
-  "sha256": "68f79e360c19434f13e23acebe8c889f5bbd942d8cb0facad8e6b2c0f2ccb525",
+  "retrieved_at": "2026-12-28T20:04:45.475070+00:00",
+  "sha256": "70b5abca67a92c318f2a0497934e2a198cdebc59443d4b3cc5c3bbf7354ca37a",
   "status": "fresh"
 }

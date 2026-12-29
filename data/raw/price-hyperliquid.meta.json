@@ -1,6 +1,6 @@
 {
   "url": "https://api.coingecko.com/api/v3/coins/hyperliquid/market_chart?vs_currency=usd&days=365&interval=daily",
-  "retrieved_at": "2026-12-27T19:56:05.677568+00:00",
-  "sha256": "a1bb571cad45ecea18056a70e0affb63b6023a0e6f2844b17984b24ff67812cb",
+  "retrieved_at": "2026-12-28T20:04:26.377745+00:00",
+  "sha256": "dc7eabcbccb0bc2e182dcac53e7ed195c92f320cf2dc1bba22b8fed5ac8e7500",
   "status": "fresh"
 }

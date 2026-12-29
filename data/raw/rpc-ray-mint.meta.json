@@ -1,7 +1,7 @@
 {
   "url": "https://api.mainnet-beta.solana.com",
-  "retrieved_at": "2026-12-27T19:58:36.356599+00:00",
-  "sha256": "32d406f1d7f1061680b968f22f6349067dacbdd400bff33494b2e33bde3220b2",
+  "retrieved_at": "2026-12-28T20:06:57.012014+00:00",
+  "sha256": "0863f24f9ec40da350ceb0e93d44297f1efcd54849550028cbe79cacf1fcddea",
   "status": "fresh",
   "request": {
     "jsonrpc": "2.0",

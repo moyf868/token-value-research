@@ -1,6 +1,6 @@
 {
   "url": "https://api.llama.fi/summary/fees/bsc?dataType=dailyRevenue",
-  "retrieved_at": "2026-12-27T19:58:43.301430+00:00",
-  "sha256": "0c2928053663d9e8b310fecaaef9f3612c4af7a2a024250433d2af2eeca14fc9",
+  "retrieved_at": "2026-12-28T20:07:08.573447+00:00",
+  "sha256": "db699ee9e74470f4e51d7d23c7a150b883d604a0819706af559bee5b66745b58",
   "status": "fresh"
 }

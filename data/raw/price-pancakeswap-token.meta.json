@@ -1,6 +1,6 @@
 {
   "url": "https://api.coingecko.com/api/v3/coins/pancakeswap-token/market_chart?vs_currency=usd&days=365&interval=daily",
-  "retrieved_at": "2026-12-27T19:58:21.782024+00:00",
-  "sha256": "ad7914d04522feb16732ed1603e5a19158ad184ea67f443a0f0ca50fac377e87",
+  "retrieved_at": "2026-12-28T20:06:42.473385+00:00",
+  "sha256": "49b4070e11cfeae8f34ea46cd6309f9b6eff94c41e2b8fd4e356e99e6d5e7687",
   "status": "fresh"
 }
