@@ -1,6 +1,6 @@
 {
   "url": "https://api.coingecko.com/api/v3/coins/aave/market_chart?vs_currency=usd&days=365&interval=daily",
-  "retrieved_at": "2026-12-28T20:05:50.212209+00:00",
-  "sha256": "82c3f473ba97c9b6563ad3a71d2d409c031a7f48be9f5aa8e941d365ed3e2a98",
+  "retrieved_at": "2026-12-29T20:01:24.530974+00:00",
+  "sha256": "7ef353a4299789278504d8a85d8d93b440184e5555b2c781ae41ae41877ba656",
   "status": "fresh"
 }

@@ -4,47 +4,47 @@
   "records": [
     {
       "url": "https://api.llama.fi/summary/fees/jupiter?dataType=dailyProtocolRevenue",
-      "retrieved_at": "2026-12-28T20:06:58.141563+00:00",
-      "sha256": "ad0298313da1131d26ff628fa611be154fec6ec3df2e637f9c9c2cf4d51a7e01",
-      "response_path": "../data/responses/ad0298313da1131d26ff628fa611be154fec6ec3df2e637f9c9c2cf4d51a7e01.json",
+      "retrieved_at": "2026-12-29T20:01:28.974900+00:00",
+      "sha256": "0ba3b13a6157ace4955938042fb477edeb286907fbeda5df203242dbdaf5786d",
+      "response_path": "../data/responses/0ba3b13a6157ace4955938042fb477edeb286907fbeda5df203242dbdaf5786d.json",
       "ticker": "JUP",
       "kind": "protocol",
       "status": "fresh",
-      "stored_sha256": "ad0298313da1131d26ff628fa611be154fec6ec3df2e637f9c9c2cf4d51a7e01",
-      "fetched_at": "2026-12-28T20:06:58.141563+00:00"
+      "stored_sha256": "0ba3b13a6157ace4955938042fb477edeb286907fbeda5df203242dbdaf5786d",
+      "fetched_at": "2026-12-29T20:01:28.974900+00:00"
     },
     {
       "url": "https://api.llama.fi/summary/fees/jupiter?dataType=dailySupplySideRevenue",
-      "retrieved_at": "2026-12-28T20:07:00.171397+00:00",
-      "sha256": "976ed623f4b2a853810b437d9c01e70b9160087ff8b27fa67f98920680cf55b9",
-      "response_path": "../data/responses/976ed623f4b2a853810b437d9c01e70b9160087ff8b27fa67f98920680cf55b9.json",
+      "retrieved_at": "2026-12-29T20:01:30.015586+00:00",
+      "sha256": "47c887de527abaaf725d1069860f2a838c6bdb094854b0f309ce713e7d0852bd",
+      "response_path": "../data/responses/47c887de527abaaf725d1069860f2a838c6bdb094854b0f309ce713e7d0852bd.json",
       "ticker": "JUP",
       "kind": "supply",
       "status": "fresh",
-      "stored_sha256": "976ed623f4b2a853810b437d9c01e70b9160087ff8b27fa67f98920680cf55b9",
-      "fetched_at": "2026-12-28T20:07:00.171397+00:00"
+      "stored_sha256": "47c887de527abaaf725d1069860f2a838c6bdb094854b0f309ce713e7d0852bd",
+      "fetched_at": "2026-12-29T20:01:30.015586+00:00"
     },
     {
       "url": "https://api.llama.fi/summary/fees/raydium?dataType=dailyProtocolRevenue",
-      "retrieved_at": "2026-12-28T20:07:00.170452+00:00",
-      "sha256": "70322e2f3a31512daa49d33683f694eb2a5181a7c52d8067aba90a138fb08fb1",
-      "response_path": "../data/responses/70322e2f3a31512daa49d33683f694eb2a5181a7c52d8067aba90a138fb08fb1.json",
+      "retrieved_at": "2026-12-29T20:01:31.096081+00:00",
+      "sha256": "4938d1843083abe2cde006f63d9f7255f0c7a8d945d398b823e51d6d424f681b",
+      "response_path": "../data/responses/4938d1843083abe2cde006f63d9f7255f0c7a8d945d398b823e51d6d424f681b.json",
       "ticker": "RAY",
       "kind": "protocol",
       "status": "fresh",
-      "stored_sha256": "70322e2f3a31512daa49d33683f694eb2a5181a7c52d8067aba90a138fb08fb1",
-      "fetched_at": "2026-12-28T20:07:00.170452+00:00"
+      "stored_sha256": "4938d1843083abe2cde006f63d9f7255f0c7a8d945d398b823e51d6d424f681b",
+      "fetched_at": "2026-12-29T20:01:31.096081+00:00"
     },
     {
       "url": "https://api.llama.fi/summary/fees/raydium?dataType=dailySupplySideRevenue",
-      "retrieved_at": "2026-12-28T20:07:00.464355+00:00",
-      "sha256": "6fa035671e9761b870f73c588e8fbc2d00e5f01bcf1ede541f784111185d722a",
-      "response_path": "../data/responses/6fa035671e9761b870f73c588e8fbc2d00e5f01bcf1ede541f784111185d722a.json",
+      "retrieved_at": "2026-12-29T20:01:31.085679+00:00",
+      "sha256": "cbb670bca1b70237ac85f5b90066fc31700fc97b786d02b43f09dfce467d570d",
+      "response_path": "../data/responses/cbb670bca1b70237ac85f5b90066fc31700fc97b786d02b43f09dfce467d570d.json",
       "ticker": "RAY",
       "kind": "supply",
       "status": "fresh",
-      "stored_sha256": "6fa035671e9761b870f73c588e8fbc2d00e5f01bcf1ede541f784111185d722a",
-      "fetched_at": "2026-12-28T20:07:00.464355+00:00"
+      "stored_sha256": "cbb670bca1b70237ac85f5b90066fc31700fc97b786d02b43f09dfce467d570d",
+      "fetched_at": "2026-12-29T20:01:31.085679+00:00"
     }
   ]
 }
