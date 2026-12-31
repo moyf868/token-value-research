@@ -1,6 +1,6 @@
 {
   "url": "https://api.coingecko.com/api/v3/coins/aster-2/market_chart?vs_currency=usd&days=365&interval=daily",
-  "retrieved_at": "2026-12-29T20:00:22.785556+00:00",
-  "sha256": "7771cc189c6afcf64c83f145a15cb694376ad9168c2f3239d367754204aa17e9",
+  "retrieved_at": "2026-12-30T19:59:54.715267+00:00",
+  "sha256": "8dc3639c7d05a6f96cadb676295e319146afdabb0b00088da825b7aff7190164",
   "status": "fresh"
 }

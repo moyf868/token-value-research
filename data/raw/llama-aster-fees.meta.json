@@ -1,6 +1,6 @@
 {
   "url": "https://api.llama.fi/summary/fees/aster?dataType=dailyFees",
-  "retrieved_at": "2026-12-29T19:59:14.017513+00:00",
-  "sha256": "fbf2f172509da02e4725276f968106161ea39ee910bbadeafcb17fe8864c53a7",
+  "retrieved_at": "2026-12-30T19:58:57.250276+00:00",
+  "sha256": "1dcb2969ca50d807d4780f83afd95eb0b17327acec28f57f25e8b01509d1dc12",
   "status": "fresh"
 }
