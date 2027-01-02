@@ -1,6 +1,6 @@
 {
   "url": "https://api.coingecko.com/api/v3/coins/solana/market_chart?vs_currency=usd&days=365&interval=daily",
-  "retrieved_at": "2026-12-31T20:00:57.922141+00:00",
-  "sha256": "8ddcb6d6759eba2327a14c58c2984bca7f5e09c7c381679d2492d556bae0c956",
+  "retrieved_at": "2027-01-01T20:07:44.309562+00:00",
+  "sha256": "14294174998004e2430f06b5b6e8008c6aaf926e2effa013d3728d2dd43b239b",
   "status": "fresh"
 }

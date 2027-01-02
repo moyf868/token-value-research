@@ -1,6 +1,6 @@
 {
   "url": "https://api.llama.fi/summary/fees/uniswap?dataType=dailyRevenue",
-  "retrieved_at": "2026-12-31T19:57:22.426592+00:00",
-  "sha256": "e3243b82245dc542303e155f36b0cb94dcd2c2d920326d8b385c0335e2baf754",
+  "retrieved_at": "2027-01-01T20:04:09.312883+00:00",
+  "sha256": "ef538c764e401aa588b7a3cc8bde8e131615de43ee080f8a2bdd950303a1a3fc",
   "status": "fresh"
 }

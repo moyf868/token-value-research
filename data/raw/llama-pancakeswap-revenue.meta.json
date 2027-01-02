@@ -1,6 +1,6 @@
 {
   "url": "https://api.llama.fi/summary/fees/pancakeswap?dataType=dailyRevenue",
-  "retrieved_at": "2026-12-31T19:57:32.165227+00:00",
-  "sha256": "0930c5a73732fc0052c9391b7f8e82a6615f9fb0aa9979dcf80428a46b3ca4df",
+  "retrieved_at": "2027-01-01T20:04:18.564053+00:00",
+  "sha256": "32f27cf85755c2b6b03a5997db6e82e21fc9bc28bd5cdba29425a37a2c819613",
   "status": "fresh"
 }
